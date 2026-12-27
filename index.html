@@ -49,8 +49,8 @@ li:has(>a:only-of-type:hover){background:#a3c2ab24}
 footer{margin-top:40px;font-size:13px;color:var(--soft);letter-spacing:.12em}
 
 /* 電腦：整頁直排，由右往左讀 */
-@media (min-width:1180px) and (min-height:600px){
-  :root{--cell:clamp(75px,min(12.5vh,8.6vw),124px);--col:clamp(42px,calc((100vw - 290px - var(--cell)*1.4)/18),76px)}
+@media (min-width:1260px) and (min-height:600px){
+  :root{--cell:clamp(75px,min(12.5vh,8.6vw),124px);--col:clamp(42px,calc((100vw - 290px - var(--cell)*1.4)/20),76px)}
   .page{writing-mode:vertical-rl;display:flex;flex-direction:column;max-width:none;height:100vh;padding:8vh 72px}
   header{flex-direction:row;justify-content:space-between}
   h1{writing-mode:horizontal-tb;align-self:flex-start}
@@ -86,6 +86,12 @@ footer{margin-top:40px;font-size:13px;color:var(--soft);letter-spacing:.12em}
       <li><a href="games/hanzi/">漢字翻牌配對</a><span class="ed"><a href="games/hanzi/">原版</a><a href="games/hanzi/cover.html">封面版</a></span></li>
       <li><a href="games/words/">詞彙翻牌配對</a><span class="ed"><a href="games/words/">拼音版</a><a href="games/words/english.html">英文版</a></span></li>
       <li><a href="games/monster/">中文怪物挑戰賽</a><span class="ed"><a href="games/monster/">第一天</a><a href="games/monster/day2.html">第二天</a><a href="games/monster/day3.html">第三天</a><a href="games/monster/scoreboard.html">記分板</a></span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>時代華語</h2>
+    <ul>
+      <li><a href="shidai/youyi-youju/">友誼郵局</a><span class="note">第四冊第一課，八個練習遊戲</span></li>
     </ul>
   </section>
   <section>
