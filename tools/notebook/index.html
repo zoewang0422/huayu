@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>華語教學筆記本</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+:root{
+  --paper:#F5F8F4; --surface:#FFFFFF; --hover:#EDF3EE; --sel:#E1EEE6;
+  --ink:#1B2733; --ink2:#43525F; --ink3:#5A6A77;
+  --line:#D3DDD6; --grid:#7FB597; --gridSoft:#B9D6C6;
+  --accent:#2A5888; --onAccent:#FFFFFF; --seal:#B0302A;
+  --okFg:#1F6B4A; --okBg:#D9EFE2; --warnFg:#75500A; --warnBg:#F8EBC8; --muteFg:#4A5865; --muteBg:#E5EAED;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  --head:"Noto Serif TC","Songti TC","PMingLiU","Source Han Serif TC",serif;
+  --kai:"BiauKai","DFKai-SB","標楷體","Kaiti TC","STKaiti","Noto Serif TC",serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11171B; --surface:#182026; --hover:#1F2930; --sel:#22352B;
+    --ink:#E8EDF0; --ink2:#B4C0C9; --ink3:#93A1AC;
+    --line:#2B363E; --grid:#4F8A6A; --gridSoft:#33513F;
+    --accent:#86B5E6; --onAccent:#0C1722; --seal:#EA7A73;
+    --okFg:#7FD0A6; --okBg:#1D3428; --warnFg:#E6C170; --warnBg:#3A2F14; --muteFg:#AAB6BF; --muteBg:#252F36;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11171B; --surface:#182026; --hover:#1F2930; --sel:#22352B;
+  --ink:#E8EDF0; --ink2:#B4C0C9; --ink3:#93A1AC;
+  --line:#2B363E; --grid:#4F8A6A; --gridSoft:#33513F;
+  --accent:#86B5E6; --onAccent:#0C1722; --seal:#EA7A73;
+  --okFg:#7FD0A6; --okBg:#1D3428; --warnFg:#E6C170; --warnBg:#3A2F14; --muteFg:#AAB6BF; --muteBg:#252F36;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.7 var(--body)}
+h1,h2,h3,h4,p,dl,dd,ul{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--ink3)}
+.fine{font-size:13px;color:var(--ink3);line-height:1.6}
+.lead{font-size:17px;line-height:1.8}
+
+/* layout */
+.app{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);align-items:start}
+.side{position:sticky;top:env(safe-area-inset-top,0px);height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line)}
+.main{min-width:0;max-width:980px;padding:28px clamp(16px,4vw,48px) 72px}
+
+/* sidebar */
+.side-head{padding:20px 20px 8px}
+.brand-h{font-size:inherit}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.brand-seal{width:30px;height:30px;display:grid;place-items:center;background:var(--seal);color:#fff;border-radius:3px;font-family:var(--kai);font-size:19px;line-height:1}
+.brand-name{font-family:var(--head);font-weight:700;font-size:19px}
+.side-head .fine{margin-top:6px}
+.tools{padding:8px 20px 12px;display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 0;cursor:pointer;font-size:13.5px;color:var(--ink2)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--ink);font-weight:500}
+.slist{list-style:none;padding:0;overflow:auto;flex:1;border-top:1px solid var(--line)}
+.slist .empty{padding:20px;color:var(--ink3);font-size:14px}
+.sitem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 20px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+.sitem:hover{background:var(--hover)}
+.sitem[aria-current="true"]{background:var(--sel)}
+.sinfo{flex:1;min-width:0;display:grid}
+.sname{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ssub{font-size:13px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sright{font-size:12.5px;color:var(--ink3);flex:none;text-align:right}
+.side-foot{padding:12px 20px;border-top:1px solid var(--line);display:grid;gap:4px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+
+/* seal avatar (米字格) */
+.seal{--s:40px;flex:none;width:var(--s);height:var(--s);position:relative;display:grid;place-items:center;border:1.5px solid var(--grid);border-radius:2px;background:var(--surface);font-family:var(--kai);font-size:calc(var(--s)*.6);line-height:1;color:var(--ink);overflow:hidden}
+.seal::before{content:"";position:absolute;inset:0;opacity:.8;background:
+  linear-gradient(to right,transparent calc(50% - .5px),var(--gridSoft) calc(50% - .5px),var(--gridSoft) calc(50% + .5px),transparent calc(50% + .5px)),
+  linear-gradient(to bottom,transparent calc(50% - .5px),var(--gridSoft) calc(50% - .5px),var(--gridSoft) calc(50% + .5px),transparent calc(50% + .5px)),
+  linear-gradient(to top right,transparent calc(50% - .5px),var(--gridSoft) calc(50% - .5px),var(--gridSoft) calc(50% + .5px),transparent calc(50% + .5px)),
+  linear-gradient(to bottom right,transparent calc(50% - .5px),var(--gridSoft) calc(50% - .5px),var(--gridSoft) calc(50% + .5px),transparent calc(50% + .5px))}
+.seal>span{position:relative}
+.seal.big{--s:88px;border-width:2px}
+
+/* buttons, inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.btn.danger{color:var(--seal);border-color:var(--seal)}
+.btn.danger.armed{background:var(--seal);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.back{display:none;margin-bottom:14px}
+input,select,textarea{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+input[type="search"]{-webkit-appearance:none;appearance:none}
+textarea{resize:vertical;line-height:1.7}
+input::placeholder,textarea::placeholder{color:var(--ink3);opacity:.85}
+.badge{display:inline-block;padding:0 9px;border-radius:99px;font-size:12.5px;font-weight:500;line-height:1.7;white-space:nowrap}
+.b-active,.b-ready,.b-present{background:var(--okBg);color:var(--okFg)}
+.b-paused,.b-draft,.b-leave,.b-makeup{background:var(--warnBg);color:var(--warnFg)}
+.b-ended,.b-taught,.b-kind{background:var(--muteBg);color:var(--muteFg)}
+.b-absent{background:var(--seal);color:#fff}
+
+/* page parts */
+.page-head{margin-bottom:22px}
+.page-head h2{font-family:var(--head);font-size:28px;line-height:1.35;font-weight:700}
+.shead{display:flex;gap:20px;align-items:center;margin-bottom:22px}
+.shead h2{font-family:var(--head);font-size:30px;line-height:1.3;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:4px;color:var(--ink2);font-size:14px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:24px}
+.tab{padding:10px 16px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--ink2);font-weight:500;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.cnt{margin-left:5px;font-weight:400;color:var(--ink3)}
+.sec{margin-bottom:36px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-head h3{font-family:var(--head);font-size:19px;font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px;margin-bottom:8px}
+.facts dt{color:var(--ink3);font-size:14px}
+.facts dd{overflow-wrap:anywhere}
+.long{margin-top:18px}
+.long.first{margin-top:0}
+.sec.gap-top{margin-top:32px}
+.note{margin:-6px 0 10px}
+.fine.tight{margin-top:2px}
+.long h4{font-size:14px;font-weight:500;color:var(--ink3);margin-bottom:4px}
+.prose{white-space:pre-wrap;overflow-wrap:anywhere}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tagrow span{padding:0 9px;border:1px solid var(--line);border-radius:99px;font-size:13px}
+.dots{letter-spacing:2px;color:var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:500;color:var(--ink3);background:var(--hover)}
+td.num{white-space:nowrap}
+.rows{list-style:none;padding:0;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.row-btn{display:flex;align-items:center;gap:16px;width:100%;padding:14px 10px;background:none;border:0;text-align:left;cursor:pointer}
+.row-btn:hover{background:var(--hover)}
+.row-main{flex:1;min-width:0;display:grid}
+.row-title{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sub{color:var(--ink3);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-side{flex:none;display:grid;justify-items:end;gap:2px;font-size:13px;color:var(--ink3)}
+.thumb{flex:none;width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:var(--hover)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ext{font-size:12px;font-weight:700;color:var(--ink2)}
+.meter{height:6px;max-width:340px;margin:6px 0 12px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter>span{display:block;height:100%;background:var(--accent)}
+.note2{margin-bottom:14px}
+.fileblock{margin-bottom:8px}
+.preview{display:block;max-width:100%;max-height:60vh;margin-bottom:18px;border:1px solid var(--line);border-radius:6px;background:var(--surface);object-fit:contain}
+.audio-box{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.anote{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--sel);color:var(--accent);font-size:18px}
+.apreview{flex:1;min-width:0;width:100%}
+a.btn{text-decoration:none}
+.drop{padding:16px;border:1.5px dashed var(--grid);border-radius:6px;background:var(--surface)}
+.drop.over{background:var(--sel)}
+.drop input{border:0;padding:6px 0;background:none;min-height:0}
+.picked{list-style:none;padding:0;margin-top:10px;font-size:14px;color:var(--ink2)}
+.picked .bad{color:var(--seal)}
+.snav{display:flex;gap:2px;margin:10px -4px 0}
+.snav button{padding:6px 10px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink2);font-weight:500;cursor:pointer}
+.snav button:hover{color:var(--ink)}
+.snav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tnum{font-variant-numeric:tabular-nums}
+.r{text-align:right}
+.over{color:var(--seal);font-weight:500}
+td .linkbtn{font-weight:500}
+.mlist{list-style:none;padding:0;display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:96px minmax(0,1fr) 110px;gap:14px;align-items:center;font-size:14px}
+.mrow .meter{margin:0;max-width:none}
+.dcol{flex:none;width:62px;text-align:center;line-height:1.3}
+.dcol b{display:block;font-family:var(--head);font-size:18px}
+.dcol span{font-size:12.5px;color:var(--ink3)}
+.empty-box{padding:28px 0}
+.empty-box p{margin-bottom:14px;max-width:34em}
+.notice{padding:16px 18px;border-left:3px solid var(--seal);background:var(--surface)}
+.detail-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+.detail-head h3{font-family:var(--head);font-size:24px;line-height:1.4;font-weight:700}
+.crumb{margin-bottom:12px}
+
+/* forms */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.field{display:grid;gap:6px;align-content:start;min-width:0}
+.field.wide{grid-column:1/-1}
+.field>label,.field>.lab{font-size:14px;font-weight:500;color:var(--ink2)}
+.req{color:var(--seal)}
+.hint{font-size:13px;color:var(--ink3)}
+.err{color:var(--seal);min-height:1.7em;margin-top:14px;font-weight:500}
+.formbar{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.rating{display:flex;gap:8px}
+.rate{position:relative;cursor:pointer}
+.rate input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
+.rate span{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface)}
+.rate input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--onAccent);font-weight:700}
+.rate input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.stage-list{display:grid;gap:10px}
+.stage-row{display:grid;grid-template-columns:140px 76px minmax(0,1fr) 36px;gap:8px;align-items:start}
+.stage-row textarea{min-height:40px}
+.x{width:36px;height:40px;background:none;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink3);font-size:18px;line-height:1}
+.x:hover{color:var(--seal);border-color:var(--seal)}
+.stage-tools{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);max-width:min(92vw,460px);padding:10px 18px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:14px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){#toast{transition:none}}
+
+@media (max-width:879px){
+  .app{display:block}
+  .side{position:static;height:auto;border-right:0}
+  .slist{overflow:visible}
+  .app.has-sel .side{display:none}
+  .app:not(.has-sel) .main{display:none}
+  .back{display:inline-flex}
+  .main{padding-top:20px}
+  input,select,textarea{font-size:16px}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .shead{gap:14px}
+  .shead h2{font-size:25px}
+  .seal.big{--s:68px}
+  .mrow{grid-template-columns:78px minmax(0,1fr) 92px;gap:10px}
+  .stage-row{grid-template-columns:minmax(0,1fr) 84px 36px}
+  .stage-row textarea{grid-column:1/-1;grid-row:2}
+  .facts{grid-template-columns:minmax(0,1fr);gap:0}
+  .facts dd{margin-bottom:10px}
+}
+/* notion 風格：奶油黃、蕾絲、抹茶綠 */
+:root:not([data-theme="dark"]){
+  --paper:#FFFFFF; --surface:#FFFFFF; --hover:#FBF8EC; --sel:#E4EFD9;
+  --ink:#2F2E2B; --ink2:#55534E; --ink3:#6E6B64;
+  --line:#ECE7DA; --grid:#A9C993; --gridSoft:#CFE0C1;
+  --accent:#3F6FB5; --seal:#B4546E;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]):not([data-theme="dark"]){
+    --paper:#11171B; --surface:#182026; --hover:#1F2930; --sel:#22352B;
+    --ink:#E8EDF0; --ink2:#B4C0C9; --ink3:#93A1AC;
+    --line:#2B363E; --grid:#4F8A6A; --gridSoft:#33513F;
+    --accent:#86B5E6; --seal:#EA7A73;
+  }
+}
+.main::before{content:"";display:block;height:104px;margin-bottom:24px;border-radius:14px;
+  background:
+    linear-gradient(#9FB3C8,#9FB3C8) bottom/100% 14px no-repeat,
+    radial-gradient(circle at 50% 0,#F1D3E6 9px,transparent 10px) left 0 bottom 6px/20px 12px repeat-x,
+    linear-gradient(#F1D3E6,#F1D3E6) left 0 bottom 18px/100% 14px no-repeat,
+    radial-gradient(circle,#F6D5CF 8px,transparent 9px) 0 0/64px 52px,
+    #FDF8E4}
+.page-head h2,.shead h2{color:var(--ink)}
+.sec-head h3{flex:1;padding:2px 10px;border-radius:8px;background:#F8F3DF;color:#4F7F60}
+.sec-head h3::after{content:" ♡"}
+.btn,.seg,.tablewrap,input,select,textarea{border-radius:12px}
+.brand-seal{border-radius:50%;background:#B4546E}
+.side{background:#FFFDF5}
+:root[data-theme="dark"] .side{background:var(--surface)}
+:root[data-theme="dark"] .sec-head h3{background:var(--sel);color:var(--ink)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .side{background:var(--surface)}
+  :root:not([data-theme="light"]) .sec-head h3{background:var(--sel);color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="學生清單"></aside>
+  <main class="main" id="main"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="local-store.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'value') el.value = v;
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const mem = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+};
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const n = new Date(); return `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`; };
+const parseD = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd); };
+const WD = '日一二三四五六';
+const fmtDate = d => { if (!d) return ''; const t = parseD(d); return `${t.getFullYear()}/${t.getMonth() + 1}/${t.getDate()}（週${WD[t.getDay()]}）`; };
+const fmtShort = d => { if (!d) return ''; const t = parseD(d); return `${t.getMonth() + 1}/${t.getDate()}`; };
+const daysSince = d => { const a = parseD(today()), b = parseD(d); return Math.round((a - b) / 864e5); };
+const rel = d => {
+  if (!d) return '尚無上課紀錄';
+  const n = daysSince(d);
+  if (n <= 0) return '今天';
+  if (n === 1) return '昨天';
+  if (n < 30) return `${n} 天前`;
+  if (n < 365) return `${Math.floor(n / 30)} 個月前`;
+  return '一年以上';
+};
+const excerpt = (s, n = 70) => { const t = String(s || '').split('\n').map(x => x.trim()).find(Boolean) || ''; return t.length > n ? t.slice(0, n) + '…' : t; };
+const initial = name => Array.from(String(name || '').trim())[0] || '學';
+const labelOf = (opts, v) => { const o = opts.find(x => x[0] === v); return o ? o[1] : v; };
+const safeName = s => String(s || '').replace(/[\\/:*?"<>|]/g, '').trim() || '學生';
+
+/* ---------- schema ---------- */
+const FILE_CATS = ['講義', '學習單', '作業', '照片', '錄音', '影片', '參考資料', '其他'];
+// kind 只用來決定預覽方式（依副檔名判斷，與實際回報的 contentType 無關，
+// 因為平台的可接受類型是固定集合，音檔用 m4a／mp4 容器上傳）。
+const EXT_INFO = {
+  png: { type: 'image/png', kind: 'image' }, jpg: { type: 'image/jpeg', kind: 'image' }, jpeg: { type: 'image/jpeg', kind: 'image' },
+  gif: { type: 'image/gif', kind: 'image' }, webp: { type: 'image/webp', kind: 'image' }, svg: { type: 'image/svg+xml', kind: 'image' },
+  mp4: { type: 'video/mp4', kind: 'video' }, webm: { type: 'video/webm', kind: 'video' },
+  m4a: { type: 'video/mp4', kind: 'audio' },
+  pdf: { type: 'application/pdf', kind: 'doc' },
+  csv: { type: 'text/csv', kind: 'data' }, md: { type: 'text/markdown', kind: 'data' }, markdown: { type: 'text/markdown', kind: 'data' },
+  json: { type: 'application/json', kind: 'data' }, txt: { type: 'text/plain', kind: 'data' }
+};
+const UNSUPPORTED_AUDIO = { mp3: 'MP3', wav: 'WAV', aac: 'AAC', ogg: 'OGG', flac: 'FLAC', wma: 'WMA' };
+const ACCEPT = Object.keys(EXT_INFO).map(x => '.' + x).join(',');
+const extOf = n => { const p = String(n || '').split('.'); return p.length > 1 ? p.pop().toLowerCase() : ''; };
+const kindOf = name => (EXT_INFO[extOf(name)] || {}).kind || 'other';
+const fmtSize = n => { n = Number(n) || 0; if (n < 1024) return `${n} B`; if (n < 1048576) return `${Math.round(n / 1024)} KB`; if (n < 1073741824) return `${(n / 1048576).toFixed(1)} MB`; return `${(n / 1073741824).toFixed(1)} GB`; };
+const dateOfTs = ms => { const t = new Date(ms); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; };
+function checkFile(f) {
+  const ext = extOf(f.name), info = EXT_INFO[ext];
+  if (!info) {
+    if (ext in UNSUPPORTED_AUDIO) return { err: `「${f.name}」是 ${UNSUPPORTED_AUDIO[ext]} 格式，目前無法直接上傳，請先轉存成 M4A（例如手機的語音備忘錄大多可以匯出 M4A）再上傳。` };
+    return { err: `「${f.name}」的格式目前無法上傳。` };
+  }
+  if (!f.size) return { err: `「${f.name}」是空的檔案。` };
+  const max = info.type === 'image/svg+xml' ? 2 : 20;
+  if (f.size > max * 1048576) return { err: `「${f.name}」超過大小上限（${max} MB）。` };
+  return { type: info.type };
+}
+function uploadMsg(e) {
+  const c = e && e.code;
+  return c === 'too_large' ? '檔案超過大小上限（一般 20 MB，SVG 2 MB）。'
+    : c === 'unsupported_type' ? '不支援這種檔案格式。'
+    : c === 'quota_or_state' ? '這個頁面的檔案空間或數量已滿，請先刪除不需要的檔案。'
+    : c === 'quota_exceeded' ? '學生資料筆數已達上限，請先刪除不需要的紀錄。'
+    : c === 'rate_limited' || c === 'resource_exhausted' ? '上傳太頻繁，請稍候再試。'
+    : c === 'invalid_request' ? '檔案內容無法讀取（文字檔需為 UTF-8 編碼）。'
+    : c === 'not_granted' || c === 'capability_disabled' || c === 'capability_removed' ? '目前的環境無法上傳檔案。'
+    : c === 'upstream_auth' ? '登入狀態已失效，請重新整理頁面。'
+    : '請稍後再試一次。';
+}
+const METHODS = ['轉帳', '現金', 'LINE Pay', '街口支付', '信用卡', '其他'];
+const isLedger = k => k === 'charge' || k === 'payment';
+const fmtMoney = n => { const v = Math.round(Number(n) || 0); return (v < 0 ? '-' : '') + 'NT$ ' + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+const addMonth = d => { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); const last = new Date(y, m + 1, 0).getDate(); const t = new Date(y, m, Math.min(dd, last)); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; };
+const csvCell = v => { let t = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@]/.test(t)) t = "'" + t; return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+const STATUS_OPTS = [['active', '在學'], ['paused', '暫停'], ['ended', '結業']];
+const ATT_OPTS = [['present', '出席'], ['leave', '請假'], ['absent', '缺席'], ['makeup', '補課']];
+const PLAN_STATE = [['draft', '草稿'], ['ready', '已備課'], ['taught', '已教過']];
+const pairs = a => [['', '未填']].concat(a.map(x => [x, x]));
+const F = (k, label, t, x) => Object.assign({ k, label, t }, x);
+const SCHEMA = {
+  student: [
+    F('name', '姓名或暱稱', 'text', { req: 1, noRead: 1, ph: '例：Emma' }),
+    F('status', '狀態', 'select', { opts: STATUS_OPTS, def: 'active', noRead: 1 }),
+    F('identity', '身分', 'select', { opts: pairs(['成人', '青少年', '兒童', '其他']) }),
+    F('native', '母語或國籍', 'text', { ph: '例：日語／日本' }),
+    F('level', '目前程度', 'text', { ph: '例：CEFR A2、TOCFL 準備級' }),
+    F('format', '上課方式', 'select', { opts: pairs(['線上', '實體', '線上與實體']) }),
+    F('schedule', '固定上課時間', 'text', { ph: '例：週二、週四 19:00–20:00' }),
+    F('fee', '學費約定', 'text', { ph: '例：每堂 800、十堂 7,500' }),
+    F('startDate', '開始上課日', 'date'),
+    F('contact', '聯絡方式', 'text', { ph: 'LINE、Email 等' }),
+    F('goals', '學習目標', 'textarea', { wide: 1, ph: '例：三個月內能在職場用華語開會' }),
+    F('prefs', '興趣與學習偏好', 'textarea', { wide: 1, ph: '喜歡的主題、學習風格、需要避開的方式…' }),
+    F('notes', '備註', 'textarea', { wide: 1, ph: '課程安排、特殊需求、其他提醒' })
+  ],
+  plan: [
+    F('title', '單元或主題', 'text', { req: 1, ph: '例：第三課　在餐廳點餐' }),
+    F('date', '預定上課日', 'date'),
+    F('minutes', '時長（分鐘）', 'number', { unit: '分鐘' }),
+    F('state', '備課狀態', 'select', { opts: PLAN_STATE, def: 'draft' }),
+    F('level', '教學程度', 'text', { ph: '例：CEFR A1' }),
+    F('objectives', '教學目標', 'textarea', { wide: 1, rows: 4, ph: '本堂課結束後，學生能……' }),
+    F('vocab', '生詞', 'textarea', { wide: 1, ph: '詞彙、拼音或注音、例句' }),
+    F('grammar', '語法與句型', 'textarea', { wide: 1, ph: '例：我要＋名詞' }),
+    F('stages', '教學流程', 'stages', { wide: 1 }),
+    F('tools', '教材與教具', 'textarea', { wide: 1 }),
+    F('assessment', '評量方式', 'textarea', { wide: 1 }),
+    F('pitfalls', '預期困難與偏誤', 'textarea', { wide: 1, ph: '例：聲調混淆、量詞使用' }),
+    F('homework', '作業', 'textarea', { wide: 1 }),
+    F('reflection', '課後反思', 'textarea', { wide: 1, ph: '上完課後再回來填寫' })
+  ],
+  charge: [
+    F('title', '項目', 'text', { req: 1, wide: 1, ph: '例：9 月學費、十堂課程包' }),
+    F('amount', '應繳金額（NT$）', 'money', { req: 1 }),
+    F('dueDate', '繳費期限', 'date'),
+    F('lessons', '包含堂數', 'number', { unit: '堂', step: 1 }),
+    F('period', '對應期間', 'text', { ph: '例：9/1–9/30' }),
+    F('note', '備註', 'textarea', { wide: 1 })
+  ],
+  payment: [
+    F('date', '繳費日期', 'date', { req: 1, today: 1 }),
+    F('amount', '收款金額（NT$）', 'money', { req: 1 }),
+    F('method', '付款方式', 'select', { opts: METHODS.map(x => [x, x]), def: '轉帳' }),
+    F('chargeId', '對應應繳項目', 'chargeRef'),
+    F('note', '備註', 'textarea', { wide: 1, ph: '例：匯款後五碼 12345、已開收據' })
+  ],
+  file: [
+    F('title', '顯示名稱', 'text', { noRead: 1, wide: 1, ph: '留空則使用檔案名稱' }),
+    F('category', '類別', 'select', { opts: FILE_CATS.map(x => [x, x]), def: '講義' }),
+    F('planId', '對應教案', 'planRef'),
+    F('note', '備註', 'textarea', { wide: 1, ph: '這份檔案的用途、使用方式' })
+  ],
+  material: [
+    F('title', '教材名稱', 'text', { req: 1, ph: '例：當代中文課程 課本一' }),
+    F('kind', '類型', 'select', { opts: ['課本', '講義', '學習單', '影片', '音檔', '網站', '圖卡', '遊戲', 'App', '其他'].map(x => [x, x]), def: '課本' }),
+    F('ref', '課次或頁碼', 'text', { ph: '例：第 3 課 p.42–50' }),
+    F('url', '連結', 'url', { ph: 'https://…' }),
+    F('tags', '標籤', 'text', { chips: 1, wide: 1, hint: '用逗號分隔，例：點餐, 生活華語' }),
+    F('usage', '用法與備註', 'textarea', { wide: 1, rows: 4, ph: '什麼時候用、怎麼用、學生的反應' })
+  ],
+  log: [
+    F('date', '上課日期', 'date', { req: 1, today: 1 }),
+    F('attendance', '出席狀況', 'select', { opts: ATT_OPTS, def: 'present' }),
+    F('minutes', '實際時長（分鐘）', 'number', { unit: '分鐘' }),
+    F('planId', '對應教案', 'planRef'),
+    F('engagement', '課堂參與度', 'rating', { wide: 1, hint: '1 為較被動，5 為非常投入' }),
+    F('covered', '教學內容', 'textarea', { wide: 1, rows: 4, ph: '這堂課實際教了什麼' }),
+    F('performance', '學生表現', 'textarea', { wide: 1, ph: '聽說讀寫的表現、進步之處' }),
+    F('difficulties', '困難與偏誤', 'textarea', { wide: 1, ph: '需要再加強的地方' }),
+    F('homework', '作業', 'textarea', { wide: 1 }),
+    F('next', '下次計畫', 'textarea', { wide: 1, ph: '下堂課要做什麼' })
+  ]
+};
+const KIND_LABEL = { student: '學生', plan: '教案', material: '教材', log: '教學紀錄', file: '檔案', charge: '應繳項目', payment: '收款' };
+const TAB_OF = { plan: 'plans', material: 'materials', log: 'logs', file: 'files', charge: 'fees', payment: 'fees' };
+const KIND_OF_TAB = { plans: 'plan', materials: 'material', logs: 'log', files: 'file' };
+const DEFAULT_STAGES = [
+  { stage: '暖身與複習', min: '5' }, { stage: '導入', min: '5' }, { stage: '呈現', min: '10' },
+  { stage: '操練', min: '10' }, { stage: '活動／任務', min: '15' }, { stage: '總結與評量', min: '5' }
+];
+const FILTERS = [['all', '全部'], ['active', '在學'], ['paused', '暫停'], ['ended', '結業']];
+
+/* ---------- state ---------- */
+const S = {
+  status: 'loading', ledger: [], ledgerReady: false, page: 'home', feeFilter: 'all', db: null, dl: null, assets: null, usage: null, meterEl: null, root: null,
+  students: [], sel: null, tab: 'overview',
+  entries: [], entriesReady: false, unsubEntries: null,
+  view: null, dirty: false, q: '', filter: 'all', restored: false, pendingId: null
+};
+const studentsCol = () => S.root.collection('students');
+const entriesCol = id => studentsCol().doc(id).collection('entries');
+const ledgerCol = () => S.root.collection('ledger');
+const studentById = id => S.students.find(s => s.id === id);
+const byDateDesc = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0);
+const byCreatedDesc = (a, b) => (b.createdAt || 0) - (a.createdAt || 0);
+const ofType = t => S.entries.filter(e => e.type === t);
+const isLesson = l => l.date && (l.attendance === 'present' || l.attendance === 'makeup' || !l.attendance);
+const lastLesson = logs => logs.filter(isLesson).map(l => l.date).sort().pop() || '';
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 3400);
+}
+function fail(e) {
+  const c = e && e.code;
+  const m = c === 'quota_exceeded' ? '資料筆數已達上限，請先刪除不需要的紀錄。'
+    : c === 'resource_exhausted' ? '操作太頻繁，請稍候再試一次。'
+    : c === 'invalid_argument' ? '無法儲存，這個帳號可能沒有寫入權限。'
+    : c === 'revoked' ? '存取權限已變更，請重新開啟頁面。'
+    : '操作失敗，請稍後再試一次。';
+  toast(m);
+}
+async function retry(fn) {
+  for (let i = 0; ; i++) {
+    try { return await fn(); }
+    catch (e) {
+      if (i < 3 && e && (e.code === 'resource_exhausted' || e.code === 'unavailable')) { await sleep(900 * (i + 1)); continue; }
+      throw e;
+    }
+  }
+}
+function guard() {
+  if (S.view && S.view.mode === 'edit' && S.dirty) { toast('有尚未儲存的內容，請先按「儲存」或「取消」。'); return false; }
+  return true;
+}
+const topOfPage = () => { try { window.scrollTo(0, 0); } catch (e) {} };
+
+/* ---------- sidebar ---------- */
+function buildSide() {
+  $('#side').append(
+    h('div', { class: 'side-head' },
+      h('h1', { class: 'brand-h' },
+        h('button', { class: 'brand', type: 'button', onclick: goHome },
+          h('span', { class: 'brand-seal', 'aria-hidden': 'true' }, '華'),
+          h('span', { class: 'brand-name' }, '華語教學筆記本'))),
+      h('p', { class: 'fine', id: 'count' }),
+      h('div', { class: 'snav', role: 'group', 'aria-label': '主要頁面' },
+        h('button', { type: 'button', id: 'nav-home', onclick: goHome }, '學生總覽'),
+        h('button', { type: 'button', id: 'nav-fees', onclick: goTuition }, '學費總覽'))),
+    h('div', { class: 'tools' },
+      h('input', { type: 'search', id: 'q', placeholder: '搜尋姓名、母語、程度', 'aria-label': '搜尋學生', oninput: e => { S.q = e.target.value; renderList(); } }),
+      h('div', { class: 'seg', id: 'seg', role: 'group', 'aria-label': '依狀態篩選' },
+        FILTERS.map(([v, l]) => h('button', { type: 'button', 'data-f': v, 'aria-pressed': String(v === S.filter), onclick: () => { S.filter = v; renderList(); } }, l))),
+      h('button', { class: 'btn primary', type: 'button', onclick: newStudent }, '＋ 新增學生')),
+    h('ul', { class: 'slist', id: 'list' }),
+    h('div', { class: 'side-foot' },
+      h('button', { class: 'linkbtn', type: 'button', onclick: exportAll }, '備份全部資料（JSON）'),
+      h('button', { class: 'linkbtn', type: 'button', onclick: () => { if (guard()) notebookStore.pickBackup(toast); } }, '匯入備份'),
+      h('p', { class: 'fine' }, '資料只存在這台裝置的這個瀏覽器裡，換裝置或清除瀏覽資料就會不見，請定期備份。備份檔不含上傳的檔案本身。'))
+  );
+}
+const ORDER = { active: 0, paused: 1, ended: 2 };
+const cmpStudent = (a, b) => (ORDER[a.status] ?? 0) - (ORDER[b.status] ?? 0) || String(a.name).localeCompare(String(b.name), 'zh-Hant');
+
+function renderList() {
+  const ul = $('#list'); ul.replaceChildren();
+  $('#seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === S.filter)));
+  const n = S.students.length;
+  $('#count').textContent = S.status === 'ready' ? (n ? `共 ${n} 位學生` : '還沒有學生') : '';
+  if (S.status === 'loading') { ul.append(h('li', { class: 'empty' }, '載入中…')); return; }
+  if (S.status === 'nodb') return;
+  const q = S.q.trim().toLowerCase();
+  const list = S.students
+    .filter(s => (S.filter === 'all' || s.status === S.filter) && (!q || [s.name, s.native, s.level].join(' ').toLowerCase().includes(q)))
+    .sort(cmpStudent);
+  if (!list.length) { ul.append(h('li', { class: 'empty' }, n ? '沒有符合的學生。' : '按上方「新增學生」開始。')); return; }
+  for (const s of list) {
+    const sub = [s.level, s.native].filter(Boolean);
+    ul.append(h('li', null,
+      h('button', { class: 'sitem', type: 'button', 'aria-current': String(S.sel === s.id), onclick: () => selectStudent(s.id) },
+        h('span', { class: 'seal', 'aria-hidden': 'true' }, h('span', null, initial(s.name))),
+        h('span', { class: 'sinfo' },
+          h('span', { class: 'sname' }, s.name || '未命名'),
+          h('span', { class: 'ssub' }, sub.length ? sub.join('　') : '尚未填寫程度')),
+        h('span', { class: 'sright' },
+          s.status && s.status !== 'active'
+            ? h('span', { class: 'badge b-' + s.status }, labelOf(STATUS_OPTS, s.status))
+            : S.ledgerReady && feeSummary(s.id).overdue > 0
+              ? h('span', { class: 'badge b-absent' }, '逾期')
+              : rel(s.lastLessonDate)))));
+  }
+}
+
+/* ---------- navigation ---------- */
+function goHome() { if (!guard()) return; selectStudent(null); }
+function goTuition() {
+  if (!guard()) return;
+  selectStudent(null); S.page = 'tuition'; renderMain(); topOfPage();
+}
+function paintNav() {
+  const creating = S.view && S.view.kind === 'student' && S.view.isNew;
+  const top = !S.sel && !creating;
+  $('#nav-home').setAttribute('aria-current', String(top && S.page !== 'tuition'));
+  $('#nav-fees').setAttribute('aria-current', String(top && S.page === 'tuition'));
+}
+function openLedger(studentId, kind, id) {
+  selectStudent(studentId, 'fees');
+  if (S.sel === studentId) { S.view = { kind, id, mode: 'view' }; renderMain(); topOfPage(); }
+}
+function selectStudent(id, tab) {
+  if (!guard()) return;
+  if (S.unsubEntries) { S.unsubEntries(); S.unsubEntries = null; }
+  S.sel = id; S.page = 'home'; S.entries = []; S.entriesReady = false; S.view = null; S.dirty = false; S.tab = tab || 'overview';
+  mem.set('hy.sel', id);
+  renderList(); renderMain(); topOfPage();
+  if (!id) return;
+  S.unsubEntries = entriesCol(id).onSnapshot(snap => {
+    if (S.sel !== id) return;
+    S.entries = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    S.entriesReady = true;
+    if (!(S.view && S.view.mode === 'edit')) renderMain();
+  }, fail);
+}
+function setTab(t) {
+  if (!guard()) return;
+  S.tab = t; S.view = null; S.dirty = false; renderMain(); topOfPage();
+  if (t === 'files') refreshUsage();
+}
+async function refreshUsage() {
+  if (!S.assets) return;
+  try { const r = await S.assets.list(); S.usage = r.usage; paintMeter(); } catch (e) { /* the meter is optional */ }
+}
+function paintMeter() {
+  const box = S.meterEl; if (!box) return;
+  box.replaceChildren();
+  const u = S.usage; if (!u || !u.maxBytes) return;
+  const pct = Math.min(100, Math.round(u.bytes / u.maxBytes * 100));
+  const fill = h('span'); fill.style.width = pct + '%';
+  box.append(
+    h('p', { class: 'fine' }, `所有學生共用的檔案空間：已使用 ${fmtSize(u.bytes)}／${fmtSize(u.maxBytes)}，${u.files}／${u.maxFiles} 個檔案`),
+    h('div', { class: 'meter', role: 'img', 'aria-label': `檔案空間已使用 ${pct}%` }, fill));
+}
+function openEntry(kind, id) { S.tab = TAB_OF[kind]; S.view = { kind, id, mode: 'view' }; S.dirty = false; renderMain(); topOfPage(); }
+function startForm(kind, opts) {
+  S.tab = TAB_OF[kind] || 'overview';
+  S.view = Object.assign({ kind, mode: 'edit' }, opts); S.dirty = false; renderMain(); topOfPage();
+}
+function newStudent() {
+  if (S.status !== 'ready') { toast('資料還沒準備好，暫時無法新增。'); return; }
+  if (!guard()) return;
+  if (S.unsubEntries) { S.unsubEntries(); S.unsubEntries = null; }
+  S.sel = null; S.page = 'home'; S.entries = []; S.entriesReady = false;
+  S.view = { kind: 'student', isNew: true, mode: 'edit' }; S.dirty = false;
+  renderList(); renderMain(); topOfPage();
+}
+
+/* ---------- main render ---------- */
+function renderMain() {
+  const m = $('#main'); m.replaceChildren();
+  const creating = S.view && S.view.kind === 'student' && S.view.isNew;
+  $('#app').classList.toggle('has-sel', !!S.sel || !!creating || S.page === 'tuition');
+  paintNav();
+  if (creating) { m.append(backBtn(), renderForm(S.view)); return; }
+  if (!S.sel) { m.append(...(S.page === 'tuition' ? [backBtn(), renderTuition()] : [renderHome()])); return; }
+  const st = studentById(S.sel);
+  if (!st) { m.append(backBtn(), h('p', { class: 'muted' }, S.status === 'ready' ? '找不到這位學生。' : '載入中…')); return; }
+  m.append(backBtn(), studentHead(st), tabsNav(st), renderBody(st));
+}
+const backBtn = () => h('button', { class: 'btn back', type: 'button', onclick: () => { if (!guard()) return; if (S.view && S.view.isNew) { S.view = null; S.dirty = false; renderMain(); } else selectStudent(null); } }, '← 所有學生');
+
+function nodbNotice() {
+  return h('div', { class: 'notice' },
+    h('p', null, '目前無法讀取或儲存資料。'),
+    h('p', { class: 'fine' }, '這個瀏覽器不允許網站儲存資料，可能是無痕模式，或是在設定裡關閉了。'));
+}
+
+function renderHome() {
+  const box = h('div', null, h('header', { class: 'page-head' }, h('h2', null, '學生總覽'), h('p', { class: 'fine' }, fmtDate(today()))));
+  if (S.status === 'loading') { box.append(h('p', { class: 'muted' }, '載入中…')); return box; }
+  if (S.status === 'nodb') { box.append(nodbNotice()); return box; }
+  if (!S.students.length) {
+    box.append(h('div', { class: 'empty-box' },
+      h('p', { class: 'lead' }, '還沒有學生。'),
+      h('p', { class: 'muted' }, '新增第一位學生後，就能在他的頁面裡記錄教案、教材，以及每一堂課的教學紀錄。'),
+      h('button', { class: 'btn primary', type: 'button', onclick: newStudent }, '新增第一位學生')));
+    return box;
+  }
+  const c = k => S.students.filter(s => s.status === k).length;
+  box.append(h('p', { class: 'lead' }, `目前在學 ${c('active')} 位，暫停 ${c('paused')} 位，結業 ${c('ended')} 位。`));
+  const ft = feeTotals();
+  if (ft.has) box.append(h('p', { class: 'fine note' }, `待收學費 ${fmtMoney(ft.due)}${ft.overdue ? `，其中逾期 ${fmtMoney(ft.overdue)}` : ''}。`, ' ', h('button', { class: 'linkbtn', type: 'button', onclick: goTuition }, '查看學費總覽')));
+  const active = S.students.filter(s => s.status === 'active');
+  const gap = s => s.lastLessonDate ? daysSince(s.lastLessonDate) : 9999;
+  const follow = active.filter(s => gap(s) >= 14).sort((a, b) => gap(b) - gap(a));
+  const recent = S.students.filter(s => s.lastLessonDate).sort((a, b) => b.lastLessonDate.localeCompare(a.lastLessonDate)).slice(0, 5);
+  const rowFor = (s, sub) => h('li', null,
+    h('button', { class: 'row-btn', type: 'button', onclick: () => selectStudent(s.id) },
+      h('span', { class: 'seal', 'aria-hidden': 'true' }, h('span', null, initial(s.name))),
+      h('span', { class: 'row-main' }, h('span', { class: 'row-title' }, s.name), h('span', { class: 'row-sub' }, sub))));
+  const sec = (title, note, rows) => h('section', { class: 'sec gap-top' },
+    h('div', { class: 'sec-head' }, h('h3', null, title)),
+    note ? h('p', { class: 'fine note' }, note) : null,
+    h('ul', { class: 'rows' }, rows));
+  if (follow.length) box.append(sec('久未上課', '在學學生中，超過 14 天沒有上課紀錄的人。',
+    follow.map(s => rowFor(s, s.lastLessonDate ? `已 ${gap(s)} 天沒有上課紀錄` : '還沒有上課紀錄'))));
+  if (recent.length) box.append(sec('最近上課', null, recent.map(s => rowFor(s, `${fmtDate(s.lastLessonDate)}，${rel(s.lastLessonDate)}`))));
+  return box;
+}
+
+function studentHead(st) {
+  const bits = [st.identity, st.native, st.level, st.format].filter(Boolean);
+  return h('div', { class: 'shead' },
+    h('div', { class: 'seal big', 'aria-hidden': 'true' }, h('span', null, initial(st.name))),
+    h('div', null,
+      h('h2', null, st.name || '未命名'),
+      h('div', { class: 'chips' },
+        h('span', { class: 'badge b-' + (st.status || 'active') }, labelOf(STATUS_OPTS, st.status || 'active')),
+        bits.map(b => h('span', null, b))),
+      h('p', { class: 'fine tight' }, st.lastLessonDate ? `上次上課：${rel(st.lastLessonDate)}（${fmtDate(st.lastLessonDate)}）` : '尚無上課紀錄')));
+}
+function feeMark(id) {
+  if (!S.ledgerReady) return null;
+  const m = feeSummary(id);
+  return m.overdue > 0 ? h('span', { class: 'badge b-absent cnt' }, '逾期') : m.balance > 0 ? h('span', { class: 'badge b-paused cnt' }, '待收') : null;
+}
+function tabsNav(st) {
+  const cnt = t => S.entriesReady ? h('span', { class: 'cnt' }, String(ofType(t).length)) : null;
+  const tab = (id, label, c) => h('button', { class: 'tab', type: 'button', 'aria-current': S.tab === id ? 'page' : null, onclick: () => setTab(id) }, label, c);
+  return h('nav', { class: 'tabs', 'aria-label': '學生資料分頁' },
+    tab('overview', '概覽'), tab('plans', '教案', cnt('plan')), tab('materials', '教材', cnt('material')), tab('files', '檔案', cnt('file')), tab('logs', '教學紀錄', cnt('log')), tab('fees', '學費', feeMark(st.id)));
+}
+function renderBody(st) {
+  const v = S.view;
+  if (v && v.mode === 'edit') return renderForm(v);
+  if (v && v.mode === 'view') return isLedger(v.kind) ? renderLedgerDetail(v) : renderDetail(v);
+  if (S.tab === 'overview') return tabOverview(st);
+  if (S.tab === 'fees') return renderFees(st);
+  if (!S.entriesReady) return h('p', { class: 'muted' }, '載入中…');
+  return renderEntryList(KIND_OF_TAB[S.tab]);
+}
+
+/* ---------- read views ---------- */
+function ratingDots(n) { return h('span', { class: 'dots', 'aria-label': `${n} 分（滿分 5）` }, '●'.repeat(n) + '○'.repeat(5 - n)); }
+const isHttp = u => /^https?:\/\//i.test(u);
+function shortValue(f, v) {
+  if (f.t === 'money') return h('span', { class: 'tnum' }, fmtMoney(v));
+  if (f.t === 'chargeRef') { const c = S.ledger.find(x => x.id === v); return c ? h('a', { href: '#', onclick: e => { e.preventDefault(); openEntry('charge', c.id); } }, c.title || '未命名項目') : '（這個項目已刪除）'; }
+  if (f.t === 'select') return labelOf(f.opts, v);
+  if (f.t === 'date') return fmtDate(v);
+  if (f.t === 'number') return f.unit ? `${v} ${f.unit}` : String(v);
+  if (f.t === 'rating') return ratingDots(v);
+  if (f.t === 'planRef') { const p = ofType('plan').find(x => x.id === v); return p ? h('a', { href: '#', onclick: e => { e.preventDefault(); openEntry('plan', p.id); } }, p.title || '未命名教案') : '（這份教案已刪除）'; }
+  if (f.t === 'url') return isHttp(v) ? h('a', { href: v, target: '_blank', rel: 'noopener noreferrer' }, v) : v;
+  if (f.chips) return h('span', { class: 'tagrow' }, String(v).split(/[,，、]/).map(x => x.trim()).filter(Boolean).map(x => h('span', null, x)));
+  return String(v);
+}
+function stagesTable(rows) {
+  const total = rows.reduce((a, r) => a + (Number(r.min) || 0), 0);
+  return h('div', { class: 'tablewrap' }, h('table', null,
+    h('thead', null, h('tr', null, h('th', null, '階段'), h('th', null, '分鐘'), h('th', null, '活動內容'))),
+    h('tbody', null, rows.map(r => h('tr', null, h('td', null, r.stage || ''), h('td', { class: 'num' }, r.min || ''), h('td', { class: 'prose' }, r.activity || ''))),
+      total ? h('tr', null, h('td', null, '合計'), h('td', { class: 'num' }, String(total)), h('td', null, '')) : null)));
+}
+function readView(kind, data) {
+  const dl = h('dl', { class: 'facts' }); const wrap = h('div', null, dl);
+  let shown = 0;
+  for (const f of SCHEMA[kind]) {
+    if (f.noRead) continue;
+    const v = data[f.k];
+    const empty = v == null || v === '' || (Array.isArray(v) && !v.length);
+    if (f.t === 'textarea' || f.t === 'stages') {
+      if (empty) continue; shown++;
+      wrap.append(h('div', { class: 'long' }, h('h4', null, f.label), f.t === 'stages' ? stagesTable(v) : h('p', { class: 'prose' }, v)));
+    } else {
+      if (empty) { if (kind === 'student') dl.append(h('dt', null, f.label), h('dd', { class: 'muted' }, '—')); continue; }
+      shown++; dl.append(h('dt', null, f.label), h('dd', null, shortValue(f, v)));
+    }
+  }
+  if (!dl.children.length) dl.remove();
+  if (!shown && kind === 'student') wrap.append(h('p', { class: 'muted' }, '還沒有填寫基本資料。'));
+  return wrap;
+}
+const section = (title, actions, ...content) => h('section', { class: 'sec' },
+  h('div', { class: 'sec-head' }, h('h3', null, title), actions && actions.length ? h('div', { class: 'acts' }, actions) : null), content);
+const btn = (label, fn, cls) => h('button', { class: 'btn ' + (cls || ''), type: 'button', onclick: fn }, label);
+function confirmBtn(label, confirmLabel, onConfirm) {
+  let armed = false, t;
+  const b = h('button', { class: 'btn danger', type: 'button' }, label);
+  b.addEventListener('click', () => {
+    if (!armed) { armed = true; b.textContent = confirmLabel; b.classList.add('armed'); t = setTimeout(() => { armed = false; b.textContent = label; b.classList.remove('armed'); }, 4000); }
+    else { clearTimeout(t); b.disabled = true; onConfirm(); }
+  });
+  return b;
+}
+
+function tabOverview(st) {
+  const frag = document.createDocumentFragment();
+  frag.append(section('基本資料', [btn('編輯資料', () => startForm('student', { id: st.id }))], readView('student', st)));
+
+  const act = h('div', null);
+  if (!S.entriesReady) act.append(h('p', { class: 'muted' }, '載入中…'));
+  else {
+    const logs = ofType('log').sort(byDateDesc);
+    const withNext = logs.find(l => l.next && l.next.trim());
+    const todo = ofType('plan').filter(p => p.state !== 'taught').sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999')).slice(0, 3);
+    const rowBtn = (title, sub, fn) => h('li', null, h('button', { class: 'row-btn', type: 'button', onclick: fn }, h('span', { class: 'row-main' }, h('span', { class: 'row-title' }, title), h('span', { class: 'row-sub' }, sub))));
+    if (withNext) act.append(h('div', { class: 'long first' }, h('h4', null, `上次記下的下次計畫（${fmtShort(withNext.date)} 的紀錄）`), h('p', { class: 'prose' }, withNext.next)));
+    if (todo.length) act.append(h('div', { class: 'long' }, h('h4', null, '待教的教案'), h('ul', { class: 'rows' }, todo.map(p => rowBtn(p.title || '未命名教案', p.date ? `預定 ${fmtDate(p.date)}` : '尚未排定日期', () => openEntry('plan', p.id))))));
+    if (logs[0]) act.append(h('div', { class: 'long' }, h('h4', null, '最近一次上課'), h('ul', { class: 'rows' }, rowBtn(fmtDate(logs[0].date), excerpt(logs[0].covered) || '（未填教學內容）', () => openEntry('log', logs[0].id)))));
+    if (!act.children.length) act.append(h('p', { class: 'muted' }, '還沒有教學資料。用下方的按鈕開始記錄。'));
+  }
+  frag.append(section('教學動態', [], act));
+
+  if (S.ledgerReady) {
+    const m = feeSummary(st.id);
+    frag.append(section('學費', [btn('查看學費', () => setTab('fees'))],
+      h('p', { class: m.overdue ? 'over' : null }, balanceText(m)),
+      m.nextDue ? h('p', { class: 'fine' }, `下次到期日：${fmtDate(m.nextDue)}`) : null));
+  }
+  frag.append(section('新增', [], h('div', { class: 'acts' },
+    btn('＋ 教案', () => startForm('plan', { isNew: true })),
+    btn('＋ 教材', () => startForm('material', { isNew: true })),
+    btn('＋ 教學紀錄', () => startForm('log', { isNew: true })),
+    btn('＋ 應繳項目', () => startForm('charge', { isNew: true })),
+    btn('＋ 收款', () => startForm('payment', { isNew: true, prefill: nextPayPrefill(st.id) })),
+    S.assets ? btn('＋ 檔案', () => startForm('file', { isNew: true })) : null)));
+
+  frag.append(section('管理', [], h('div', { class: 'acts' },
+    btn('匯出這位學生的紀錄（Markdown）', () => exportStudent(st)),
+    confirmBtn('刪除這位學生', '再按一次確認刪除（含所有紀錄與學費資料）', () => removeStudent(st.id)))));
+  return frag;
+}
+
+function thumb(e) {
+  const box = h('span', { class: 'thumb', 'aria-hidden': 'true' });
+  const kind = kindOf(e.fileName);
+  const ext = (extOf(e.fileName) || 'file').slice(0, 4);
+  const fallback = () => box.replaceChildren(h('span', { class: 'ext' }, kind === 'audio' ? '♪' : ext));
+  if (kind === 'image' && e.assetId) {
+    const img = h('img', { src: notebookStore.fileURL(e.assetId), alt: '', loading: 'lazy' });
+    img.addEventListener('error', fallback); box.append(img);
+  } else fallback();
+  return box;
+}
+function fileRow(e) {
+  return h('li', null, h('button', { class: 'row-btn', type: 'button', onclick: () => openEntry('file', e.id) },
+    thumb(e),
+    h('span', { class: 'row-main' },
+      h('span', { class: 'row-title' }, e.title || e.fileName || '未命名檔案'),
+      h('span', { class: 'row-sub' }, [fmtSize(e.sizeBytes), e.createdAt ? fmtShort(dateOfTs(e.createdAt)) : '', excerpt(e.note, 30)].filter(Boolean).join('　'))),
+    h('span', { class: 'row-side' }, h('span', { class: 'badge b-kind' }, e.category || '其他'))));
+}
+function renderEntryList(kind) {
+  const list = ofType(kind).sort(kind === 'material' || kind === 'file' ? byCreatedDesc : byDateDesc);
+  const label = KIND_LABEL[kind];
+  const canAdd = kind !== 'file' || !!S.assets;
+  const top = [h('div', { class: 'sec-head' }, h('h3', null, kind === 'log' ? '教學紀錄' : label + '清單'),
+    canAdd ? btn('＋ 新增' + label, () => startForm(kind, { isNew: true }), 'primary') : null)];
+  if (kind === 'file') {
+    S.meterEl = h('div'); paintMeter();
+    top.push(S.meterEl, h('p', { class: 'fine note2' }, '檔案只存在這台裝置的瀏覽器裡，別人打不開，也不會包含在備份檔裡。'));
+    if (!S.assets) top.push(h('p', { class: 'muted' }, '這個瀏覽器無法儲存檔案。'));
+  }
+  if (!list.length) return h('div', null, top, h('div', { class: 'empty-box' }, h('p', { class: 'muted' },
+    kind === 'plan' ? '還沒有教案。可以從教案模板開始，記錄教學目標、生詞、句型與教學流程。'
+    : kind === 'material' ? '還沒有教材。記下課本、講義、影片或網站連結，之後上課時一找就到。'
+    : kind === 'file' ? '還沒有檔案。可以上傳 PDF 講義、學習單、學生作業的照片、課堂錄影，或口說練習的錄音。'
+    : '還沒有教學紀錄。每堂課結束後記下教了什麼、學生表現如何、下次要做什麼。')));
+  const rows = list.map(e => {
+    if (kind === 'file') return fileRow(e);
+    if (kind === 'plan') return h('li', null, h('button', { class: 'row-btn', type: 'button', onclick: () => openEntry(kind, e.id) },
+      h('span', { class: 'row-main' }, h('span', { class: 'row-title' }, e.title || '未命名教案'), h('span', { class: 'row-sub' }, excerpt(e.objectives) || '尚未填寫教學目標')),
+      h('span', { class: 'row-side' }, h('span', { class: 'badge b-' + (e.state || 'draft') }, labelOf(PLAN_STATE, e.state || 'draft')), e.date ? fmtShort(e.date) : '未排日期')));
+    if (kind === 'material') return h('li', null, h('button', { class: 'row-btn', type: 'button', onclick: () => openEntry(kind, e.id) },
+      h('span', { class: 'row-main' }, h('span', { class: 'row-title' }, e.title || '未命名教材'), h('span', { class: 'row-sub' }, [e.ref, e.url && isHttp(e.url) ? e.url.replace(/^https?:\/\//i, '') : ''].filter(Boolean).join('　') || excerpt(e.usage) || '')),
+      h('span', { class: 'row-side' }, h('span', { class: 'badge b-kind' }, e.kind || '其他'))));
+    const plan = e.planId ? ofType('plan').find(p => p.id === e.planId) : null;
+    return h('li', null, h('button', { class: 'row-btn', type: 'button', onclick: () => openEntry(kind, e.id) },
+      h('span', { class: 'dcol' }, h('b', null, fmtShort(e.date)), h('span', null, e.date ? '週' + WD[parseD(e.date).getDay()] : '')),
+      h('span', { class: 'row-main' }, h('span', { class: 'row-title' }, excerpt(e.covered, 50) || (plan ? plan.title : '（未填教學內容）')), h('span', { class: 'row-sub' }, excerpt(e.performance) || excerpt(e.next) || '')),
+      h('span', { class: 'row-side' }, e.attendance && e.attendance !== 'present' ? h('span', { class: 'badge b-' + e.attendance }, labelOf(ATT_OPTS, e.attendance)) : null, e.engagement ? ratingDots(e.engagement) : null)));
+  });
+  return h('div', null, top, h('ul', { class: 'rows' }, rows));
+}
+
+function fileBlock(e) {
+  const url = notebookStore.fileURL(e.assetId), kind = kindOf(e.fileName), ct = e.contentType || '';
+  let pv = null;
+  if (kind === 'image') {
+    pv = h('img', { class: 'preview', src: url, alt: e.title || e.fileName || '' });
+    pv.addEventListener('error', () => pv.replaceWith(h('p', { class: 'muted' }, '無法預覽這個檔案，請按「開啟」。')));
+  } else if (kind === 'video') pv = h('video', { class: 'preview', controls: true, preload: 'metadata', src: url });
+  else if (kind === 'audio') {
+    const au = h('audio', { class: 'apreview', controls: true, preload: 'metadata', src: url });
+    au.addEventListener('error', () => box2.replaceWith(h('p', { class: 'muted' }, '無法播放這個檔案，請按「開啟」。')));
+    var box2 = h('div', { class: 'audio-box' }, h('span', { class: 'anote' }, '♪'), au);
+    pv = box2;
+  }
+  return h('div', { class: 'fileblock' }, pv,
+    h('dl', { class: 'facts' },
+      h('dt', null, '檔案名稱'), h('dd', null, e.fileName || '—'),
+      h('dt', null, '格式與大小'), h('dd', null, `${extOf(e.fileName) || ct || '—'}，${fmtSize(e.sizeBytes)}`),
+      h('dt', null, '上傳日期'), h('dd', null, e.createdAt ? fmtDate(dateOfTs(e.createdAt)) : '—')));
+}
+function linkedFiles(planId) {
+  const fs = ofType('file').filter(f => f.planId === planId).sort(byCreatedDesc);
+  return h('section', { class: 'sec gap-top' },
+    h('div', { class: 'sec-head' }, h('h3', null, '附件'),
+      S.assets ? btn('＋ 新增檔案', () => startForm('file', { isNew: true, prefill: { planId } })) : null),
+    fs.length ? h('ul', { class: 'rows' }, fs.map(fileRow)) : h('p', { class: 'muted' }, '這份教案還沒有附件。'));
+}
+async function downloadFile(e) {
+  if (!S.dl) { toast('目前的環境無法下載檔案，請改按「開啟」。'); return; }
+  try {
+    const r = await fetch(notebookStore.fileURL(e.assetId));
+    if (!r.ok) throw new Error('fetch');
+    await S.dl.save({ filename: e.fileName || e.title || 'file', data: await r.blob() });
+    toast('已下載');
+  } catch (err) { if (!err || err.code !== 'declined') toast('下載失敗，請改按「開啟」後再另存。'); }
+}
+
+function renderDetail(v) {
+  const e = S.entries.find(x => x.id === v.id);
+  if (!e) {
+    if (S.entriesReady) { S.view = null; return renderBody(studentById(S.sel)); }
+    return h('p', { class: 'muted' }, '載入中…');
+  }
+  const kind = v.kind;
+  const title = kind === 'log' ? `${fmtDate(e.date)} 教學紀錄` : (e.title || e.fileName || '未命名');
+  const acts = [btn('編輯', () => { S.view = { kind, id: e.id, mode: 'edit' }; S.dirty = false; renderMain(); topOfPage(); }, 'primary')];
+  if (kind === 'file') {
+    acts.push(h('a', { class: 'btn', href: notebookStore.fileURL(e.assetId), target: '_blank', rel: 'noopener noreferrer' }, '開啟'), btn('下載', () => downloadFile(e)));
+  }
+  if (kind === 'plan') {
+    acts.push(btn('以此教案建立教學紀錄', () => startForm('log', { isNew: true, prefill: { date: today(), planId: e.id, minutes: e.minutes, attendance: 'present' } })));
+    acts.push(btn('複製為新教案', () => startForm('plan', { isNew: true, prefill: Object.assign({}, e, { title: (e.title || '') + '（複製）', state: 'draft', date: '', reflection: '' }) })));
+  }
+  if (kind === 'material') acts.push(btn('複製', () => startForm('material', { isNew: true, prefill: Object.assign({}, e, { title: (e.title || '') + '（複製）' }) })));
+  if (kind !== 'file' || S.assets) acts.push(confirmBtn('刪除', kind === 'file' ? '再按一次確認（檔案會一併刪除）' : '再按一次確認', () => removeEntry(e)));
+  return h('div', null,
+    h('div', { class: 'crumb' }, btn('← ' + KIND_LABEL[kind] + (kind === 'log' ? '' : '清單'), () => { S.view = null; renderMain(); topOfPage(); })),
+    h('div', { class: 'detail-head' }, h('h3', null, title), h('div', { class: 'acts' }, acts)),
+    kind === 'file' ? fileBlock(e) : null,
+    readView(kind, e),
+    kind === 'plan' ? linkedFiles(e.id) : null);
+}
+
+/* ---------- tuition ---------- */
+function feeSummary(studentId) {
+  const items = S.ledger.filter(l => l.studentId === studentId);
+  const charges = items.filter(l => l.type === 'charge')
+    .sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999') || (a.createdAt || 0) - (b.createdAt || 0));
+  const pays = items.filter(l => l.type === 'payment')
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+  const linked = {}; charges.forEach(c => { linked[c.id] = 0; });
+  let pool = 0;
+  for (const p of pays) { const a = Number(p.amount) || 0; if (p.chargeId && p.chargeId in linked) linked[p.chargeId] += a; else pool += a; }
+  for (const c of charges) { const a = Number(c.amount) || 0; if (linked[c.id] > a) { pool += linked[c.id] - a; linked[c.id] = a; } }
+  const t = today();
+  const rows = charges.map(c => {
+    const amount = Number(c.amount) || 0; let paid = linked[c.id], fromPool = 0;
+    if (paid < amount && pool > 0) { fromPool = Math.min(amount - paid, pool); pool -= fromPool; paid += fromPool; }
+    const remaining = amount - paid;
+    return { charge: c, amount, paid, fromPool, remaining, status: remaining <= 0 ? 'paid' : paid > 0 ? 'partial' : 'unpaid', overdue: remaining > 0 && !!c.dueDate && c.dueDate < t };
+  });
+  const charged = rows.reduce((a, r) => a + r.amount, 0);
+  const paid = pays.reduce((a, p) => a + (Number(p.amount) || 0), 0);
+  const open = rows.filter(r => r.remaining > 0);
+  return {
+    rows, payments: pays, charged, paid, balance: charged - paid, credit: pool,
+    overdue: open.filter(r => r.overdue).reduce((a, r) => a + r.remaining, 0),
+    lastPaid: pays.map(p => p.date).filter(Boolean).sort().pop() || '',
+    nextDue: open.map(r => r.charge.dueDate).filter(Boolean).sort()[0] || '',
+    has: items.length > 0
+  };
+}
+function feeTotals() {
+  let due = 0, overdue = 0, overdueStudents = 0, month = 0;
+  const ym = today().slice(0, 7);
+  for (const s of S.students) {
+    const m = feeSummary(s.id);
+    due += Math.max(0, m.balance); overdue += m.overdue; if (m.overdue > 0) overdueStudents++;
+  }
+  for (const l of S.ledger) if (l.type === 'payment' && (l.date || '').startsWith(ym)) month += Number(l.amount) || 0;
+  return { due, overdue, overdueStudents, month, has: S.ledger.length > 0 };
+}
+const feeState = m => !m.has ? 'none' : m.overdue > 0 ? 'overdue' : m.balance > 0 ? 'due' : m.balance < 0 ? 'credit' : 'clear';
+function feeBadge(r) {
+  if (r.overdue) return h('span', { class: 'badge b-absent' }, '逾期');
+  return h('span', { class: 'badge ' + (r.status === 'paid' ? 'b-active' : 'b-paused') }, r.status === 'paid' ? '已繳清' : r.status === 'partial' ? '部分繳' : '未繳');
+}
+function stateBadge(m) {
+  const k = feeState(m);
+  return k === 'overdue' ? h('span', { class: 'badge b-absent' }, '逾期')
+    : k === 'due' ? h('span', { class: 'badge b-paused' }, '待收')
+    : k === 'clear' ? h('span', { class: 'badge b-active' }, '已結清')
+    : k === 'credit' ? h('span', { class: 'badge b-kind' }, '預繳')
+    : h('span', { class: 'muted' }, '尚無帳務');
+}
+function balanceText(m) {
+  if (!m.has) return h('span', { class: 'muted' }, '尚無學費紀錄');
+  if (m.balance > 0) return h('span', null, `待收 ${fmtMoney(m.balance)}`, m.overdue ? h('span', { class: 'over' }, `　其中逾期 ${fmtMoney(m.overdue)}`) : null);
+  if (m.balance < 0) return `預繳 ${fmtMoney(-m.balance)}`;
+  return '已結清';
+}
+function nextPayPrefill(studentId) {
+  const r = feeSummary(studentId).rows.find(x => x.remaining > 0);
+  return { date: today(), method: '轉帳', chargeId: r ? r.charge.id : '', amount: r ? r.remaining : null };
+}
+const weekdayOf = d => d ? '週' + WD[parseD(d).getDay()] : '';
+function payRow(p) {
+  const c = p.chargeId ? S.ledger.find(x => x.id === p.chargeId) : null;
+  return h('li', null, h('button', { class: 'row-btn', type: 'button', onclick: () => openEntry('payment', p.id) },
+    h('span', { class: 'dcol' }, h('b', null, p.date ? fmtShort(p.date) : '—'), h('span', null, weekdayOf(p.date))),
+    h('span', { class: 'row-main' }, h('span', { class: 'row-title tnum' }, fmtMoney(p.amount)),
+      h('span', { class: 'row-sub' }, [p.method, c ? c.title : '', excerpt(p.note, 24)].filter(Boolean).join('　')))));
+}
+function renderFees(st) {
+  if (!S.ledgerReady) return h('p', { class: 'muted' }, '載入中…');
+  const sm = feeSummary(st.id);
+  const head = h('div', { class: 'sec-head' }, h('h3', null, '學費'),
+    h('div', { class: 'acts' },
+      btn('＋ 新增應繳項目', () => startForm('charge', { isNew: true })),
+      btn('＋ 登記收款', () => startForm('payment', { isNew: true, prefill: nextPayPrefill(st.id) }), 'primary')));
+  if (!sm.has) return h('div', null, head, h('div', { class: 'empty-box' },
+    h('p', { class: 'muted' }, '還沒有學費紀錄。先新增一筆應繳項目（例如 9 月學費），收到款項後再登記收款。'),
+    st.fee ? h('p', { class: 'fine' }, `學費約定：${st.fee}`) : null));
+  const dl = h('dl', { class: 'facts' },
+    h('dt', null, '應繳合計'), h('dd', { class: 'tnum' }, fmtMoney(sm.charged)),
+    h('dt', null, '已繳合計'), h('dd', { class: 'tnum' }, fmtMoney(sm.paid)),
+    h('dt', null, '目前狀態'), h('dd', { class: 'tnum' }, balanceText(sm)),
+    sm.nextDue ? [h('dt', null, '下次到期日'), h('dd', null, fmtDate(sm.nextDue))] : null,
+    sm.lastPaid ? [h('dt', null, '最近繳費'), h('dd', null, fmtDate(sm.lastPaid))] : null,
+    st.fee ? [h('dt', null, '學費約定'), h('dd', null, st.fee)] : null);
+  const key = r => r.charge.dueDate || dateOfTs(r.charge.createdAt || 0);
+  const chargeRows = sm.rows.slice().sort((a, b) => key(b).localeCompare(key(a))).map(r =>
+    h('li', null, h('button', { class: 'row-btn', type: 'button', onclick: () => openEntry('charge', r.charge.id) },
+      h('span', { class: 'row-main' }, h('span', { class: 'row-title' }, r.charge.title || '未命名項目'),
+        h('span', { class: 'row-sub' }, [r.charge.dueDate ? `期限 ${fmtShort(r.charge.dueDate)}` : '', r.paid ? `已繳 ${fmtMoney(r.paid)}` : ''].filter(Boolean).join('　'))),
+      h('span', { class: 'row-side' }, feeBadge(r), h('span', { class: 'tnum' }, fmtMoney(r.amount))))));
+  return h('div', null, head, dl,
+    h('section', { class: 'sec gap-top' }, h('div', { class: 'sec-head' }, h('h3', null, '應繳項目')),
+      chargeRows.length ? h('ul', { class: 'rows' }, chargeRows) : h('p', { class: 'muted' }, '還沒有應繳項目。')),
+    h('section', { class: 'sec' }, h('div', { class: 'sec-head' }, h('h3', null, '收款紀錄')),
+      sm.payments.length ? h('ul', { class: 'rows' }, sm.payments.map(payRow)) : h('p', { class: 'muted' }, '還沒有收款紀錄。')));
+}
+function renderLedgerDetail(v) {
+  const e = S.ledger.find(x => x.id === v.id);
+  if (!e) {
+    if (S.ledgerReady) { S.view = null; return renderBody(studentById(S.sel)); }
+    return h('p', { class: 'muted' }, '載入中…');
+  }
+  const kind = v.kind, sm = feeSummary(e.studentId);
+  const edit = btn('編輯', () => { S.view = { kind, id: e.id, mode: 'edit' }; S.dirty = false; renderMain(); topOfPage(); }, kind === 'payment' ? 'primary' : '');
+  const acts = [];
+  let body = null;
+  if (kind === 'charge') {
+    const r = sm.rows.find(x => x.charge.id === e.id);
+    const linkedPays = sm.payments.filter(p => p.chargeId === e.id);
+    if (r && r.remaining > 0) acts.push(btn('登記收款', () => startForm('payment', { isNew: true, prefill: { date: today(), method: '轉帳', chargeId: e.id, amount: r.remaining } }), 'primary'));
+    acts.push(edit, btn('複製為下一期', () => startForm('charge', { isNew: true, prefill: Object.assign({}, e, { title: (e.title || '') + '（複製）', dueDate: addMonth(e.dueDate) }) })));
+    body = h('div', null,
+      r ? h('dl', { class: 'facts' },
+        h('dt', null, '目前狀態'), h('dd', null, feeBadge(r)),
+        h('dt', null, '已繳'), h('dd', { class: 'tnum' }, fmtMoney(r.paid)),
+        h('dt', null, '待繳'), h('dd', { class: 'tnum' }, fmtMoney(Math.max(0, r.remaining)))) : null,
+      r && r.fromPool ? h('p', { class: 'fine' }, `其中 ${fmtMoney(r.fromPool)} 來自未指定項目的收款，依繳費期限先後自動沖抵。`) : null,
+      readView('charge', e),
+      h('section', { class: 'sec gap-top' }, h('div', { class: 'sec-head' }, h('h3', null, '指定到此項目的收款')),
+        linkedPays.length ? h('ul', { class: 'rows' }, linkedPays.map(payRow)) : h('p', { class: 'muted' }, '還沒有收款指定到這個項目。')));
+  } else {
+    acts.push(edit);
+    body = readView('payment', e);
+  }
+  acts.push(confirmBtn('刪除', kind === 'charge' ? '再按一次確認（已登記的收款會保留）' : '再按一次確認', () => removeLedger(e)));
+  const title = kind === 'charge' ? (e.title || '未命名項目') : `${fmtMoney(e.amount)} 收款`;
+  return h('div', null,
+    h('div', { class: 'crumb' }, btn('← 學費', () => { S.view = null; renderMain(); topOfPage(); })),
+    h('div', { class: 'detail-head' }, h('h3', null, title), h('div', { class: 'acts' }, acts)),
+    body);
+}
+
+function renderTuition() {
+  const box = h('div', null, h('header', { class: 'page-head' }, h('h2', null, '學費總覽'), h('p', { class: 'fine' }, fmtDate(today()))));
+  if (S.status === 'loading' || (S.status === 'ready' && !S.ledgerReady)) { box.append(h('p', { class: 'muted' }, '載入中…')); return box; }
+  if (S.status === 'nodb') { box.append(nodbNotice()); return box; }
+  const list = S.students.filter(s => s.status !== 'ended' || feeSummary(s.id).has).map(s => ({ s, m: feeSummary(s.id) }));
+  const ft = feeTotals();
+  if (!ft.has) {
+    box.append(h('div', { class: 'empty-box' },
+      h('p', { class: 'lead' }, '還沒有學費紀錄。'),
+      h('p', { class: 'muted' }, '到學生頁面的「學費」分頁，新增應繳項目（例如 9 月學費），收到款項後登記收款，這裡就會統計每位學生的繳費情況。')));
+    return box;
+  }
+  box.append(h('p', { class: 'lead' },
+    `待收合計 ${fmtMoney(ft.due)}${ft.overdue ? `，其中逾期 ${fmtMoney(ft.overdue)}（${ft.overdueStudents} 位學生）` : ''}。本月已收 ${fmtMoney(ft.month)}。`));
+  box.append(h('div', { class: 'acts gap-top' }, btn('匯出收款明細（CSV）', exportPaymentsCsv)));
+
+  /* per-student table */
+  const F_OPTS = [['all', '全部'], ['due', '待收'], ['overdue', '逾期'], ['clear', '已結清']];
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': '依繳費狀況篩選' },
+    F_OPTS.map(([v, l]) => h('button', { type: 'button', 'aria-pressed': String(S.feeFilter === v), onclick: () => { S.feeFilter = v; renderMain(); } }, l)));
+  const keep = ({ m }) => { const k = feeState(m); return S.feeFilter === 'all' || (S.feeFilter === 'due' && (k === 'due' || k === 'overdue')) || (S.feeFilter === 'overdue' && k === 'overdue') || (S.feeFilter === 'clear' && (k === 'clear' || k === 'credit')); };
+  const order = { overdue: 0, due: 1, credit: 2, clear: 3, none: 4 };
+  const shown = list.filter(keep).sort((a, b) => order[feeState(a.m)] - order[feeState(b.m)] || b.m.balance - a.m.balance || String(a.s.name).localeCompare(String(b.s.name), 'zh-Hant'));
+  const th = (t, r) => h('th', { class: r ? 'r' : null }, t);
+  const tbl = h('div', { class: 'tablewrap' }, h('table', null,
+    h('thead', null, h('tr', null, th('學生'), th('應繳', 1), th('已繳', 1), th('待收', 1), th('最近繳費'), th('狀況'))),
+    h('tbody', null, shown.map(({ s, m }) => h('tr', null,
+      h('td', null, h('button', { class: 'linkbtn', type: 'button', onclick: () => selectStudent(s.id, 'fees') }, s.name || '未命名')),
+      h('td', { class: 'r tnum' }, m.has ? fmtMoney(m.charged) : '—'),
+      h('td', { class: 'r tnum' }, m.has ? fmtMoney(m.paid) : '—'),
+      h('td', { class: 'r tnum' + (m.overdue ? ' over' : '') }, m.has ? fmtMoney(Math.max(0, m.balance)) : '—'),
+      h('td', { class: 'num' }, m.lastPaid ? fmtShort(m.lastPaid) : '—'),
+      h('td', null, stateBadge(m)))),
+      shown.length ? h('tr', null, h('td', null, '合計'),
+        h('td', { class: 'r tnum' }, fmtMoney(shown.reduce((a, x) => a + x.m.charged, 0))),
+        h('td', { class: 'r tnum' }, fmtMoney(shown.reduce((a, x) => a + x.m.paid, 0))),
+        h('td', { class: 'r tnum' }, fmtMoney(shown.reduce((a, x) => a + Math.max(0, x.m.balance), 0))), h('td', null), h('td', null)) : null)));
+  box.append(h('section', { class: 'sec gap-top' }, h('div', { class: 'sec-head' }, h('h3', null, '各學生繳費情況'), seg),
+    shown.length ? tbl : h('p', { class: 'muted' }, '沒有符合的學生。')));
+
+  /* overdue and upcoming */
+  const soon = [];
+  for (const { s, m } of list) for (const r of m.rows) {
+    if (r.remaining <= 0 || !r.charge.dueDate) continue;
+    const days = -daysSince(r.charge.dueDate);
+    if (r.overdue || days <= 14) soon.push({ s, r, days });
+  }
+  soon.sort((a, b) => a.r.charge.dueDate.localeCompare(b.r.charge.dueDate));
+  if (soon.length) box.append(h('section', { class: 'sec' }, h('div', { class: 'sec-head' }, h('h3', null, '逾期與 14 天內到期')),
+    h('ul', { class: 'rows' }, soon.map(({ s, r, days }) => h('li', null, h('button', { class: 'row-btn', type: 'button', onclick: () => openLedger(s.id, 'charge', r.charge.id) },
+      h('span', { class: 'seal', 'aria-hidden': 'true' }, h('span', null, initial(s.name))),
+      h('span', { class: 'row-main' }, h('span', { class: 'row-title' }, `${s.name}　${r.charge.title || '未命名項目'}`),
+        h('span', { class: 'row-sub' }, `期限 ${fmtDate(r.charge.dueDate)}，${r.overdue ? `已逾期 ${-days} 天` : days === 0 ? '今天到期' : `${days} 天後到期`}`)),
+      h('span', { class: 'row-side' }, feeBadge(r), h('span', { class: 'tnum' }, fmtMoney(r.remaining)))))))));
+
+  /* monthly received */
+  const now = new Date(), months = [];
+  for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`); }
+  const sum = Object.fromEntries(months.map(k => [k, 0]));
+  for (const l of S.ledger) if (l.type === 'payment') { const k = (l.date || '').slice(0, 7); if (k in sum) sum[k] += Number(l.amount) || 0; }
+  const max = Math.max(1, ...months.map(k => sum[k]));
+  box.append(h('section', { class: 'sec' }, h('div', { class: 'sec-head' }, h('h3', null, '最近六個月收款')),
+    h('ul', { class: 'mlist' }, months.map(k => { const fill = h('span'); fill.style.width = Math.round(sum[k] / max * 100) + '%';
+      return h('li', { class: 'mrow' }, h('span', null, `${k.slice(0, 4)} 年 ${Number(k.slice(5))} 月`),
+        h('div', { class: 'meter', role: 'img', 'aria-label': fmtMoney(sum[k]) }, fill), h('span', { class: 'r tnum' }, fmtMoney(sum[k]))); }))));
+  return box;
+}
+function exportPaymentsCsv() {
+  const name = id => (studentById(id) || {}).name || '（已刪除的學生）';
+  const rows = [['繳費日期', '學生', '金額', '付款方式', '對應項目', '備註']];
+  S.ledger.filter(l => l.type === 'payment').sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach(p => {
+    const c = p.chargeId ? S.ledger.find(x => x.id === p.chargeId) : null;
+    rows.push([p.date || '', name(p.studentId), Number(p.amount) || 0, p.method || '', c ? c.title || '' : '', p.note || '']);
+  });
+  saveFile(`tuition-payments-${today()}.csv`, '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'));
+}
+
+/* ---------- forms ---------- */
+function ratingField(f, val) {
+  const g = h('div', { class: 'rating', role: 'radiogroup', 'aria-labelledby': 'l_' + f.k });
+  for (let i = 1; i <= 5; i++) {
+    const r = h('input', { type: 'radio', name: f.k, value: String(i), id: `r_${f.k}_${i}` });
+    if (val === i) r.checked = true;
+    g.append(h('label', { class: 'rate', for: r.id }, r, h('span', null, String(i))));
+  }
+  return h('div', { class: 'field' + (f.wide ? ' wide' : '') },
+    h('span', { class: 'lab', id: 'l_' + f.k }, f.label), g,
+    h('div', { class: 'stage-tools' }, h('span', { class: 'hint' }, f.hint || ''),
+      h('button', { class: 'linkbtn', type: 'button', onclick: () => g.querySelectorAll('input').forEach(i => { i.checked = false; }) }, '清除')));
+}
+function stagesField(f, val) {
+  const rows = val === undefined ? DEFAULT_STAGES : (val.length ? val : [{}]);
+  const list = h('div', { class: 'stage-list' });
+  const total = h('span', { class: 'hint' });
+  const upd = () => { total.textContent = `合計 ${[...list.querySelectorAll('[data-s="min"]')].reduce((a, i) => a + (Number(i.value) || 0), 0)} 分鐘`; };
+  const addRow = s => {
+    const r = h('div', { class: 'stage-row' },
+      h('input', { 'data-s': 'stage', placeholder: '階段', 'aria-label': '階段名稱', value: s.stage || '' }),
+      h('input', { 'data-s': 'min', type: 'number', min: 0, inputmode: 'numeric', placeholder: '分鐘', 'aria-label': '分鐘', value: s.min || '' }),
+      h('textarea', { 'data-s': 'activity', rows: 2, placeholder: '教師活動與學生活動', 'aria-label': '活動內容', value: s.activity || '' }),
+      h('button', { class: 'x', type: 'button', 'aria-label': '移除這個階段', onclick: () => { r.remove(); upd(); S.dirty = true; } }, '×'));
+    list.append(r);
+  };
+  rows.forEach(addRow); upd();
+  list.addEventListener('input', upd);
+  return h('div', { class: 'field wide' }, h('span', { class: 'lab' }, f.label), list,
+    h('div', { class: 'stage-tools' }, h('button', { class: 'btn', type: 'button', onclick: () => { addRow({}); upd(); } }, '＋ 新增階段'), total));
+}
+function fileField(f) {
+  const input = h('input', { type: 'file', id: 'f_file', multiple: true, accept: ACCEPT });
+  const picked = h('ul', { class: 'picked' });
+  const zone = h('div', { class: 'drop' }, h('p', { class: 'hint', style: null }, '把檔案拖曳到這裡，或用下方按鈕選擇。可一次選多個檔案。'), input, picked);
+  input.addEventListener('change', () => {
+    picked.replaceChildren();
+    for (const fl of input.files) { const c = checkFile(fl); picked.append(h('li', { class: c.err ? 'bad' : null }, `${fl.name}　${fmtSize(fl.size)}${c.err ? '　' + c.err : ''}`)); }
+  });
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('over');
+    try { if (e.dataTransfer && e.dataTransfer.files.length) { input.files = e.dataTransfer.files; input.dispatchEvent(new Event('change')); S.dirty = true; } } catch (err) { /* fall back to the button */ }
+  });
+  return h('div', { class: 'field wide' },
+    h('label', { for: 'f_file' }, f.label, h('span', { class: 'req', title: '必填' }, ' *')), zone,
+    h('p', { class: 'hint' }, '支援 PDF、圖片（PNG、JPG、GIF、WebP、SVG）、影片（MP4、WebM）、音檔（M4A），以及 CSV、Markdown、TXT、JSON。單檔上限 20 MB（SVG 為 2 MB）。Word、PowerPoint、Excel 以及 MP3、WAV 等音檔格式目前不支援，錄音請先轉存成 M4A（手機語音備忘錄多半可直接匯出），文件請先另存成 PDF，或把雲端連結記在「教材」裡。'));
+}
+function buildField(f, val, ctx) {
+  if (f.t === 'file') return fileField(f);
+  if (f.t === 'rating') return ratingField(f, val);
+  if (f.t === 'stages') return stagesField(f, val);
+  const id = 'f_' + f.k; let ctl;
+  if (f.t === 'textarea') { ctl = h('textarea', { id, 'data-k': f.k, rows: f.rows || 3, placeholder: f.ph || '' }); ctl.value = val || ''; }
+  else if (f.t === 'select' || f.t === 'planRef' || f.t === 'chargeRef') {
+    const opts = f.t === 'planRef'
+      ? [['', '（不指定）']].concat(ctx.plans.map(p => [p.id, (p.date ? fmtShort(p.date) + ' ' : '') + (p.title || '未命名教案')]))
+      : f.t === 'chargeRef'
+        ? [['', '（不指定，依期限先後自動沖抵）']].concat(ctx.charges.map(r => [r.charge.id, `${r.charge.title || '未命名項目'}（${r.remaining > 0 ? '待收 ' + fmtMoney(r.remaining) : '已繳清'}）`]))
+        : f.opts;
+    ctl = h('select', { id, 'data-k': f.k }, opts.map(([v, l]) => h('option', { value: v }, l)));
+    ctl.value = val ?? f.def ?? '';
+  } else {
+    const type = f.t === 'number' || f.t === 'money' ? 'number' : f.t === 'date' ? 'date' : f.t === 'url' ? 'url' : 'text';
+    ctl = h('input', { id, type, 'data-k': f.k, placeholder: f.ph || '' });
+    if (f.t === 'number' || f.t === 'money') { ctl.min = 0; ctl.step = f.step || (f.t === 'money' ? 1 : 5); ctl.inputMode = 'numeric'; }
+    ctl.value = val ?? (f.today && ctx.isNew ? today() : '');
+  }
+  return h('div', { class: 'field' + (f.wide ? ' wide' : '') },
+    h('label', { for: id }, f.label, f.req ? h('span', { class: 'req', title: '必填' }, ' *') : null), ctl,
+    f.hint ? h('p', { class: 'hint' }, f.hint) : null);
+}
+function collect(fields, root) {
+  const out = {};
+  for (const f of fields) {
+    if (f.t === 'file') continue;
+    if (f.t === 'stages') {
+      out[f.k] = [...root.querySelectorAll('.stage-row')].map(r => ({
+        stage: r.querySelector('[data-s="stage"]').value.trim(),
+        min: r.querySelector('[data-s="min"]').value.trim(),
+        activity: r.querySelector('[data-s="activity"]').value.trim()
+      })).filter(s => s.stage || s.min || s.activity);
+    } else if (f.t === 'rating') {
+      const c = root.querySelector(`input[name="${f.k}"]:checked`); out[f.k] = c ? Number(c.value) : null;
+    } else {
+      const el = root.querySelector(`[data-k="${f.k}"]`); let v = el.value.trim();
+      if (f.t === 'number' || f.t === 'money') out[f.k] = v === '' ? null : Number(v);
+      else { if (f.t === 'url' && v && !/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v; out[f.k] = v; }
+    }
+  }
+  return out;
+}
+function renderForm(v) {
+  const kind = v.kind, isFileNew = kind === 'file' && !!v.isNew;
+  const fields = isFileNew ? [F('file', '選擇檔案', 'file', { wide: 1, req: 1 })].concat(SCHEMA.file) : SCHEMA[kind];
+  const existing = v.isNew ? (v.prefill || {}) : (kind === 'student' ? studentById(v.id) : isLedger(kind) ? S.ledger.find(e => e.id === v.id) : S.entries.find(e => e.id === v.id)) || {};
+  const ctx = { isNew: !!v.isNew, plans: ofType('plan').sort(byDateDesc), charges: S.sel ? feeSummary(S.sel).rows : [] };
+  const form = h('div', { class: 'form' });
+  fields.forEach(f => form.append(buildField(f, kind === 'plan' && f.t === 'stages' && v.isNew && !v.prefill ? undefined : existing[f.k], ctx)));
+  form.addEventListener('input', () => { S.dirty = true; });
+  form.addEventListener('change', () => { S.dirty = true; });
+  const err = h('p', { class: 'err', role: 'alert' });
+  const status = h('p', { class: 'hint', role: 'status' });
+  const save = h('button', { class: 'btn primary', type: 'button' }, isFileNew ? '上傳' : '儲存');
+  const cancel = h('button', { class: 'btn', type: 'button', onclick: () => { S.dirty = false; S.view = v.isNew ? null : (kind === 'student' ? null : { kind, id: v.id, mode: 'view' }); renderMain(); topOfPage(); } }, '取消');
+  save.addEventListener('click', async () => {
+    const data = collect(fields, form);
+    for (const f of fields) {
+      if (f.req && f.t === 'money' && !(Number(data[f.k]) > 0)) { err.textContent = `請填寫大於 0 的「${f.label}」。`; const el = form.querySelector(`[data-k="${f.k}"]`); if (el) el.focus(); return; }
+      if (f.req && f.t !== 'file' && f.t !== 'money' && !String(data[f.k] ?? '').trim()) { err.textContent = `請填寫「${f.label}」。`; const el = form.querySelector(`[data-k="${f.k}"]`); if (el) el.focus(); return; }
+    }
+    let files = [];
+    if (isFileNew) {
+      const fi = form.querySelector('#f_file'); files = [...fi.files];
+      if (!files.length) { err.textContent = '請選擇要上傳的檔案。'; fi.focus(); return; }
+      const bad = files.map(checkFile).map(c => c.err).filter(Boolean);
+      if (bad.length) { err.textContent = bad.join(' '); return; }
+    }
+    err.textContent = ''; save.disabled = true; cancel.disabled = true;
+    try {
+      if (isFileNew) await commitFiles(data, files, m => { status.textContent = m; });
+      else await commit(v, data);
+    } catch (e) {
+      status.textContent = '';
+      if (e && e.upload) {
+        err.textContent = `${e.partial ? `已上傳 ${e.partial} 個檔案。` : ''}「${e.name}」上傳失敗：${uploadMsg(e.cause)}`;
+        if (e.partial) { const fi = form.querySelector('#f_file'); fi.value = ''; fi.dispatchEvent(new Event('change')); }
+      } else fail(e);
+      save.disabled = false; cancel.disabled = false;
+    }
+  });
+  const heading = kind === 'payment' ? (v.isNew ? '登記收款' : '編輯收款') : (v.isNew ? '新增' : '編輯') + KIND_LABEL[kind];
+  return h('div', null,
+    h('div', { class: 'detail-head' }, h('h3', null, heading)),
+    form, err, status, h('div', { class: 'formbar' }, save, cancel));
+}
+
+/* ---------- writes ---------- */
+async function commit(v, data) {
+  if (isLedger(v.kind)) return commitLedger(v, data);
+  const now = Date.now();
+  if (v.kind === 'student') {
+    if (v.isNew) {
+      const ref = studentsCol().doc();
+      const doc = Object.assign({}, data, { lastLessonDate: '', createdAt: now, updatedAt: now });
+      await ref.set(doc);
+      S.pendingId = ref.id;
+      S.students = S.students.filter(x => x.id !== ref.id).concat([Object.assign({ id: ref.id }, doc)]);
+      S.view = null; S.dirty = false; toast('已新增學生'); selectStudent(ref.id); return;
+    }
+    await studentsCol().doc(v.id).update(Object.assign({}, data, { updatedAt: now }));
+    S.students = S.students.map(x => x.id === v.id ? Object.assign({}, x, data, { updatedAt: now }) : x);
+    S.view = null; S.dirty = false; toast('已儲存'); renderList(); renderMain(); return;
+  }
+  if (v.kind === 'file') {
+    await entriesCol(S.sel).doc(v.id).update(Object.assign({}, data, { updatedAt: now }));
+    S.entries = S.entries.map(e => e.id === v.id ? Object.assign({}, e, data, { updatedAt: now }) : e);
+    S.view = { kind: 'file', id: v.id, mode: 'view' }; S.dirty = false; toast('已儲存'); renderMain(); return;
+  }
+  const col = entriesCol(S.sel);
+  const old = v.id ? S.entries.find(e => e.id === v.id) : null;
+  const ref = v.id ? col.doc(v.id) : col.doc();
+  const doc = Object.assign({ type: v.kind }, data, { createdAt: (old && old.createdAt) || now, updatedAt: now });
+  await ref.set(doc);
+  const local = Object.assign({ id: ref.id }, doc);
+  S.entries = S.entries.filter(e => e.id !== ref.id).concat([local]);
+  if (v.kind === 'log') await syncLast(ofType('log'));
+  S.view = { kind: v.kind, id: ref.id, mode: 'view' }; S.dirty = false; toast('已儲存'); renderMain();
+}
+async function commitLedger(v, data) {
+  const now = Date.now(), col = ledgerCol();
+  const old = v.id ? S.ledger.find(x => x.id === v.id) : null;
+  const ref = v.id ? col.doc(v.id) : col.doc();
+  const doc = Object.assign({ type: v.kind, studentId: old ? old.studentId : S.sel }, data, { createdAt: (old && old.createdAt) || now, updatedAt: now });
+  await ref.set(doc);
+  S.ledger = S.ledger.filter(x => x.id !== ref.id).concat([Object.assign({ id: ref.id }, doc)]);
+  S.view = { kind: v.kind, id: ref.id, mode: 'view' }; S.dirty = false; toast('已儲存'); renderList(); renderMain();
+}
+async function removeLedger(e) {
+  try {
+    await ledgerCol().doc(e.id).delete();
+    S.ledger = S.ledger.filter(x => x.id !== e.id);
+    S.view = null; toast('已刪除'); renderList(); renderMain();
+  } catch (err) { fail(err); renderMain(); }
+}
+async function commitFiles(data, files, setStatus) {
+  const col = entriesCol(S.sel), made = [];
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i], c = checkFile(f);
+    setStatus(`上傳中（${i + 1}／${files.length}）：${f.name}`);
+    let up;
+    try {
+      try { up = await S.assets.upload(f, { type: c.type }); }
+      catch (e) { if (e && e.code === 'store_unavailable') { await sleep(1000); up = await S.assets.upload(f, { type: c.type }); } else throw e; }
+    } catch (e) { throw { upload: true, partial: made.length, cause: e, name: f.name }; }
+    const now = Date.now();
+    const doc = { type: 'file', title: (files.length === 1 && data.title) ? data.title : f.name, fileName: f.name, assetId: up.id,
+      contentType: up.contentType || c.type, sizeBytes: up.sizeBytes, category: data.category, planId: data.planId, note: data.note, createdAt: now, updatedAt: now };
+    const ref = col.doc();
+    try { await ref.set(doc); }
+    catch (e) {
+      try { await S.assets.delete(up.id); } catch (e2) { /* nothing more to do */ }
+      throw { upload: true, partial: made.length, cause: e, name: f.name };
+    }
+    S.entries = S.entries.concat([Object.assign({ id: ref.id }, doc)]); made.push(ref.id);
+  }
+  S.dirty = false; toast(`已新增 ${made.length} 個檔案`);
+  S.view = made.length === 1 ? { kind: 'file', id: made[0], mode: 'view' } : null;
+  renderMain(); refreshUsage();
+}
+async function syncLast(logs) {
+  const st = studentById(S.sel); if (!st) return;
+  const last = lastLesson(logs);
+  if ((st.lastLessonDate || '') === last) return;
+  try {
+    await studentsCol().doc(S.sel).update({ lastLessonDate: last });
+    S.students = S.students.map(x => x.id === S.sel ? Object.assign({}, x, { lastLessonDate: last }) : x);
+    renderList();
+  } catch (e) { /* the entry itself is saved */ }
+}
+async function removeEntry(e) {
+  try {
+    if (e.type === 'file' && e.assetId) await S.assets.delete(e.assetId);
+    await entriesCol(S.sel).doc(e.id).delete();
+    S.entries = S.entries.filter(x => x.id !== e.id);
+    if (e.type === 'log') await syncLast(ofType('log'));
+    S.view = null; toast('已刪除'); renderMain();
+    if (e.type === 'file') refreshUsage();
+  } catch (err) { fail(err); renderMain(); }
+}
+async function removeStudent(id) {
+  try {
+    const col = entriesCol(id);
+    const snap = await retry(() => col.get());
+    for (const d of snap.docs) {
+      const dd = d.data();
+      if (dd && dd.type === 'file' && dd.assetId && S.assets) { try { await S.assets.delete(dd.assetId); } catch (e) { /* keep going */ } }
+      await retry(() => col.doc(d.id).delete());
+    }
+    const lsnap = await retry(() => ledgerCol().where('studentId', '==', id).get());
+    for (const d of lsnap.docs) await retry(() => ledgerCol().doc(d.id).delete());
+    S.ledger = S.ledger.filter(x => x.studentId !== id);
+    await retry(() => studentsCol().doc(id).delete());
+    toast('已刪除學生與所有紀錄'); selectStudent(null);
+  } catch (err) { fail(err); renderMain(); }
+}
+
+/* ---------- export ---------- */
+function plainValue(f, v, entries) {
+  if (f.t === 'select') return labelOf(f.opts, v);
+  if (f.t === 'date') return fmtDate(v);
+  if (f.t === 'number') return f.unit ? `${v} ${f.unit}` : String(v);
+  if (f.t === 'money') return fmtMoney(v);
+  if (f.t === 'chargeRef') { const c = S.ledger.find(x => x.id === v); return c ? (c.title || '未命名項目') : '（已刪除）'; }
+  if (f.t === 'rating') return `${v} / 5`;
+  if (f.t === 'planRef') { const p = entries.find(x => x.id === v); return p ? (p.title || '未命名教案') : '（已刪除）'; }
+  return String(v);
+}
+function mdFields(kind, data, entries, lvl) {
+  const L = []; const long = [];
+  for (const f of SCHEMA[kind]) {
+    if (f.noRead) continue;
+    const v = data[f.k];
+    if (v == null || v === '' || (Array.isArray(v) && !v.length)) continue;
+    if (f.t === 'textarea') long.push([f, v]);
+    else if (f.t === 'stages') long.push([f, v]);
+    else L.push(`- ${f.label}：${plainValue(f, v, entries)}`);
+  }
+  if (L.length) L.push('');
+  for (const [f, v] of long) {
+    L.push(`${'#'.repeat(lvl)} ${f.label}`, '');
+    if (f.t === 'stages') { L.push('| 階段 | 分鐘 | 活動內容 |', '|---|---|---|'); v.forEach(r => L.push(`| ${r.stage || ''} | ${r.min || ''} | ${String(r.activity || '').replace(/\n/g, '<br>').replace(/\|/g, '/')} |`)); }
+    else L.push(v);
+    L.push('');
+  }
+  return L;
+}
+function toMarkdown(st, entries) {
+  const L = [`# ${st.name}　華語教學紀錄`, '', `匯出日期：${fmtDate(today())}`, '', '## 基本資料', ''];
+  const status = labelOf(STATUS_OPTS, st.status || 'active');
+  L.push(`- 狀態：${status}`);
+  L.push(...mdFields('student', st, entries, 3));
+  const plans = entries.filter(e => e.type === 'plan').sort(byDateDesc);
+  const mats = entries.filter(e => e.type === 'material').sort(byCreatedDesc);
+  const logs = entries.filter(e => e.type === 'log').sort(byDateDesc);
+  if (plans.length) { L.push('## 教案', ''); plans.forEach(p => { L.push(`### ${p.title || '未命名教案'}`, ''); L.push(...mdFields('plan', p, entries, 4)); }); }
+  if (mats.length) { L.push('## 教材', ''); mats.forEach(m => { L.push(`### ${m.title || '未命名教材'}`, ''); L.push(...mdFields('material', m, entries, 4)); }); }
+  const files = entries.filter(e => e.type === 'file').sort(byCreatedDesc);
+  if (files.length) {
+    L.push('## 檔案（僅列出清單，不含檔案內容）', '');
+    files.forEach(f => { L.push(`### ${f.title || f.fileName || '未命名檔案'}`, '', `- 檔案名稱：${f.fileName || ''}`, `- 大小：${fmtSize(f.sizeBytes)}`); L.push(...mdFields('file', f, entries, 4)); });
+  }
+  const sm = feeSummary(st.id);
+  if (sm.has) {
+    const cell = t => String(t == null ? '' : t).replace(/\n/g, ' ').replace(/\|/g, '/');
+    L.push('## 學費', '', `- 應繳合計：${fmtMoney(sm.charged)}`, `- 已繳合計：${fmtMoney(sm.paid)}`, `- 目前狀態：${sm.balance > 0 ? '待收 ' + fmtMoney(sm.balance) : sm.balance < 0 ? '預繳 ' + fmtMoney(-sm.balance) : '已結清'}`, '');
+    if (sm.rows.length) {
+      L.push('### 應繳項目', '', '| 項目 | 期限 | 應繳 | 已繳 | 狀態 |', '|---|---|---|---|---|');
+      sm.rows.forEach(r => L.push(`| ${cell(r.charge.title)} | ${r.charge.dueDate || ''} | ${fmtMoney(r.amount)} | ${fmtMoney(r.paid)} | ${r.overdue ? '逾期' : r.status === 'paid' ? '已繳清' : r.status === 'partial' ? '部分繳' : '未繳'} |`));
+      L.push('');
+    }
+    if (sm.payments.length) {
+      L.push('### 收款紀錄', '', '| 日期 | 金額 | 方式 | 對應項目 | 備註 |', '|---|---|---|---|---|');
+      sm.payments.forEach(p => { const c = p.chargeId ? S.ledger.find(x => x.id === p.chargeId) : null; L.push(`| ${p.date || ''} | ${fmtMoney(p.amount)} | ${cell(p.method)} | ${cell(c ? c.title : '')} | ${cell(p.note)} |`); });
+      L.push('');
+    }
+  }
+  if (logs.length) { L.push('## 教學紀錄', ''); logs.forEach(l => { L.push(`### ${fmtDate(l.date)}`, ''); L.push(...mdFields('log', l, entries, 4)); }); }
+  return L.join('\n');
+}
+async function saveFile(filename, data) {
+  if (!S.dl) { toast('目前的環境無法下載檔案。'); return; }
+  try { await S.dl.save({ filename, data }); toast('已匯出'); }
+  catch (e) { if (!e || e.code !== 'declined') toast('匯出失敗，請稍後再試一次。'); }
+}
+function exportStudent(st) { saveFile(`${safeName(st.name)}-教學紀錄.md`, toMarkdown(st, S.entries)); }
+async function exportAll() {
+  if (S.status !== 'ready') return;
+  toast('整理資料中…');
+  try {
+    const out = { app: 'huayu-teaching-notebook', version: 2, exportedAt: new Date().toISOString(), students: [], ledger: S.ledger };
+    for (const s of S.students) {
+      const snap = await retry(() => entriesCol(s.id).get());
+      out.students.push(Object.assign({}, s, { entries: snap.docs.map(d => Object.assign({ id: d.id }, d.data())) }));
+    }
+    await saveFile(`huayu-notebook-backup-${today()}.json`, JSON.stringify(out, null, 2));
+  } catch (e) { fail(e); }
+}
+
+/* ---------- init ---------- */
+async function init() {
+  buildSide(); renderList(); renderMain();
+  try {
+    if (!window.claude || !window.claude.use) throw new Error('no runtime');
+    const [db, user, dl, assets] = await Promise.all([claude.use('db'), claude.use('user'), claude.use('downloads'), claude.use('assets')]);
+    const uid = user ? await user.id() : null;
+    if (!db || !uid) throw new Error('no db');
+    S.db = db; S.dl = dl; S.assets = assets;
+    S.root = db.doc(`data/users/${uid}/profile`);
+  } catch (e) {
+    S.status = 'nodb'; renderList(); renderMain(); return;
+  }
+  const wanted = mem.get('hy.sel');
+  ledgerCol().onSnapshot(snap => {
+    S.ledger = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    S.ledgerReady = true;
+    renderList();
+    if (!(S.view && S.view.mode === 'edit')) renderMain();
+  }, fail);
+  studentsCol().onSnapshot(snap => {
+    S.students = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    S.status = 'ready';
+    if (!S.restored) {
+      S.restored = true;
+      if (wanted && studentById(wanted) && !S.view) { selectStudent(wanted); return; }
+    }
+    if (S.pendingId && studentById(S.pendingId)) S.pendingId = null;
+    if (S.sel && S.sel !== S.pendingId && !studentById(S.sel)) { S.view = null; S.dirty = false; selectStudent(null); return; }
+    renderList();
+    if (!(S.view && S.view.mode === 'edit')) renderMain();
+  }, e => { S.status = 'nodb'; fail(e); renderList(); renderMain(); });
+}
+init();
+})();
+</script>
+</body>
+</html>

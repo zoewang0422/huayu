@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抹茶翻頁時鐘</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--card:#b9d6a4;--card2:#aecf98;--ink:#fff;--bg:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--card:#718f60;--card2:#678556;--ink:#f6faf2;--bg:#191919;color-scheme:dark}}
+*{margin:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);display:grid;place-items:center;font-family:Oswald,"Arial Narrow",sans-serif;color:var(--ink)}
+main{--w:min(47vw,66vh);display:flex;gap:calc(var(--w)*.05);perspective:600px}
+.c{position:relative;width:var(--w);height:calc(var(--w)*1.4);border-radius:calc(var(--w)*.14);background:linear-gradient(var(--card) 50%,var(--card2) 50%);display:grid;place-items:center;font-size:calc(var(--w)*.72)}
+.c::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--bg);opacity:.6}
+small{position:absolute;bottom:6%;left:10%;font-size:calc(var(--w)*.1)}
+.r small{left:auto;right:10%}
+.flip{animation:f .5s ease-out}
+@keyframes f{from{transform:rotateX(-90deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.flip{animation:none}}
+</style>
+</head>
+<body>
+<main role="timer">
+  <div class="c"><span id="h"></span><small id="ap"></small></div>
+  <div class="c r"><span id="m"></span><small id="d"></small></div>
+</main>
+<script>
+const days=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+function set(id,v){
+  const e=document.getElementById(id);
+  if(e.textContent===v)return;
+  e.textContent=v;
+  const c=e.parentNode;
+  if(c.classList.contains("c")){c.classList.remove("flip");void c.offsetWidth;c.classList.add("flip");}
+}
+function tick(){
+  const t=new Date(),p=n=>String(n).padStart(2,"0");
+  set("h",p(t.getHours()%12||12));
+  set("m",p(t.getMinutes()));
+  set("ap",t.getHours()<12?"AM":"PM");
+  set("d",days[t.getDay()]);
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

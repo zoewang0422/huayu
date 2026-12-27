@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拼音拉霸機：聲母、韻母、聲調</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+  --bg:#EAF0F6; --surface:#FFFFFF; --ink:#1B2733; --muted:#586774; --line:#C9D5DF;
+  --body:#C8372F; --well:#8F231E; --gold:#F6B92B; --gold-deep:#C48A0C; --cream:#FFE9B0;
+  --glass:#FFFDF6; --c-ini:#2F41B5; --c-fin:#0B7A66; --c-tone:#A15F00;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161B; --surface:#1A232A; --ink:#E6EEF2; --muted:#94A4AC; --line:#2C3943;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161B; --surface:#1A232A; --ink:#E6EEF2; --muted:#94A4AC; --line:#2C3943;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6;
+}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.7rem;margin:0}
+.lead{color:var(--muted);margin:4px 0 18px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--c-ini);outline-offset:3px}
+
+.machine{
+  background:var(--body);border:6px solid var(--gold);border-radius:28px;
+  padding:14px 14px 16px;box-shadow:0 10px 0 #8F231E;margin-bottom:26px;
+}
+.lights{display:flex;justify-content:space-between;padding:0 6px 12px}
+.lights i{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.machine.spinning .lights i{animation:blink .36s steps(1) infinite}
+.machine.spinning .lights i:nth-child(even){animation-delay:.18s}
+@keyframes blink{0%{background:var(--gold)}50%{background:#7A1D19}}
+
+.panel{display:flex;gap:10px;align-items:center}
+.well{flex:1;min-width:0;background:var(--well);border-radius:18px;padding:10px 10px 12px}
+.grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0 6px;align-items:center}
+.lab{color:var(--cream);font-size:.85rem;text-align:center;padding-bottom:4px}
+.op{color:var(--cream);font-size:1.5rem;font-weight:700;text-align:center}
+.win{
+  height:clamp(104px,28vw,152px);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+  background:var(--glass);border-radius:12px;box-shadow:inset 0 6px 10px rgba(0,0,0,.22);padding:0 6px;
+}
+.sym{font-family:"Noto Serif","Noto Sans TC",serif;font-weight:700;white-space:nowrap;line-height:1}
+.win.ini .sym{font-size:clamp(44px,13vw,92px);color:var(--c-ini)}
+.win.fin .sym{font-size:clamp(40px,12vw,88px);color:var(--c-fin)}
+.win.tone .q{font-size:clamp(44px,13vw,92px);color:var(--c-tone)}
+.tn{display:flex;flex-direction:column;align-items:center;color:var(--c-tone)}
+.tn[hidden]{display:none}
+.tn svg{width:clamp(48px,14vw,80px);height:clamp(48px,14vw,80px)}
+.tn span{font-weight:700;font-size:clamp(.9rem,2.8vw,1.15rem);color:var(--c-tone)}
+.win.spinning .sym,.win.spinning .tn{filter:blur(1.4px);opacity:.8}
+.win.land .sym,.win.land .tn{animation:land .28s ease-out}
+@keyframes land{0%{transform:translateY(-14px) scale(1.12)}100%{transform:none}}
+
+.lever{
+  position:relative;flex:0 0 40px;width:40px;height:132px;border:0;background:none;padding:0;cursor:pointer;
+}
+.rod{position:absolute;left:50%;bottom:0;width:10px;height:92px;margin-left:-5px;background:#E9D6A0;border-radius:5px;transform-origin:bottom}
+.knob{position:absolute;left:50%;top:0;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:#2C2C2C;box-shadow:inset -4px -5px 0 rgba(255,255,255,.14)}
+.lever.pulled .rod{animation:rod .7s ease-in-out}
+.lever.pulled .knob{animation:knob .7s ease-in-out}
+@keyframes rod{0%,100%{transform:scaleY(1)}40%{transform:scaleY(.42)}}
+@keyframes knob{0%,100%{transform:translateY(0)}40%{transform:translateY(54px)}}
+
+.ans{
+  margin-top:12px;background:var(--well);border-radius:14px;padding:6px 14px;
+  display:flex;align-items:center;justify-content:center;gap:14px;color:var(--cream);min-height:64px;
+}
+.ans .py{font-family:"Noto Serif","Noto Sans TC",serif;font-weight:700;font-size:clamp(34px,9vw,58px);line-height:1.2;color:#fff}
+
+.go{
+  display:block;width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:1.35rem;
+  padding:12px;border-radius:16px;border:0;border-bottom:5px solid var(--gold-deep);
+  background:var(--gold);color:#3A2400;cursor:pointer;
+}
+.go:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.go:disabled{opacity:.55;cursor:not-allowed}
+
+.note{min-height:3.2em;margin:0 0 8px;color:var(--muted);font-size:.95rem}
+.hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 22px;min-height:34px}
+.hist span.t{font-size:.85rem;color:var(--muted);margin-right:2px}
+.hist b{
+  font-family:"Noto Serif",serif;font-weight:700;font-size:1.05rem;padding:1px 10px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);
+}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+.set{padding:4px 0 14px}
+.set h2{font-size:.95rem;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tg{
+  font:inherit;font-size:.92rem;padding:5px 12px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line);background:transparent;color:var(--ink);
+}
+.tg small{color:var(--muted);margin-left:4px;font-family:"Noto Serif",serif}
+.tg[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tg[aria-pressed="true"] small{color:inherit;opacity:.8}
+.cnt{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+.cnt.warn{color:#C0392B}
+label.chk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;cursor:pointer}
+label.chk input{margin-top:6px;width:18px;height:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:420px){
+  .grid{gap:0 3px}
+  .op{font-size:1.15rem}
+  .win{padding:0 3px}
+  .panel{gap:6px}
+  .lever{flex-basis:34px;width:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .machine.spinning .lights i,.lever.pulled .rod,.lever.pulled .knob,.win.land .sym,.win.land .tn{animation:none}
+  .win.spinning .sym,.win.spinning .tn{filter:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>拼音拉霸機</h1>
+  <p class="lead">拉一下，轉出聲母、韻母和聲調，讓學生拼讀出來。</p>
+
+  <div class="machine" id="machine">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="panel">
+      <div class="well">
+        <div class="grid">
+          <div class="lab">聲母</div><div></div><div class="lab">韻母</div><div></div><div class="lab">聲調</div>
+          <div class="win ini" id="w1"><span class="sym">？</span></div>
+          <div class="op" aria-hidden="true">＋</div>
+          <div class="win fin" id="w2"><span class="sym">？</span></div>
+          <div class="op" aria-hidden="true">＋</div>
+          <div class="win tone" id="w3">
+            <span class="sym q" id="toneQ">？</span>
+            <div class="tn" id="toneBox" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="tonePath" d=""/></svg>
+              <span id="toneName"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="lever" id="lever" type="button" aria-label="拉桿"><span class="rod"></span><span class="knob"></span></button>
+    </div>
+    <div class="ans"><span>拼音</span><span class="py" id="py">？</span></div>
+    <button class="go" id="go" type="button">拉！</button>
+  </div>
+
+  <p class="note" id="note"></p>
+  <div class="hist" id="hist"></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+
+  <details>
+    <summary>設定練習範圍</summary>
+    <div class="set">
+      <h2>聲母</h2>
+      <div class="chips" id="setIni"></div>
+      <h2>韻母</h2>
+      <div class="chips" id="setFin"></div>
+      <h2>聲調</h2>
+      <div class="chips" id="setTone"></div>
+      <label class="chk"><input type="checkbox" id="hide"><span>先蓋住拼音，讓學生拼讀後再按「揭曉拼音」</span></label>
+      <p class="cnt" id="cnt"></p>
+    </div>
+  </details>
+</div>
+
+<script>
+/* 每個聲母能拼出的韻母（以有聲母時的寫法列出）。0 = 沒有聲母（拼出 y、w 開頭或單獨的音節）。 */
+const TABLE = {
+  b:'a o ai ei ao an en ang eng i ie iao ian in ing u',
+  p:'a o ai ei ao ou an en ang eng i ie iao ian in ing u',
+  m:'a o e ai ei ao ou an en ang eng i ie iao iu ian in ing u',
+  f:'a o ei ou an en ang eng u',
+  d:'a e ai ei ao ou an en ang eng ong i ia ie iao iu ian ing u uo ui uan un',
+  t:'a e ai ao ou an ang eng ong i ie iao ian ing u uo ui uan un',
+  n:'a e ai ei ao ou an en ang eng ong i ie iao iu ian in iang ing u uo uan ü üe',
+  l:'a e ai ei ao ou an ang eng ong i ia ie iao iu ian in iang ing u uo uan un ü üe',
+  g:'a e ai ei ao ou an en ang eng ong u ua uo uai ui uan un uang',
+  k:'a e ai ei ao ou an en ang eng ong u ua uo uai ui uan un uang',
+  h:'a e ai ei ao ou an en ang eng ong u ua uo uai ui uan un uang',
+  j:'i ia ie iao iu ian in iang ing iong ü üe üan ün',
+  q:'i ia ie iao iu ian in iang ing iong ü üe üan ün',
+  x:'i ia ie iao iu ian in iang ing iong ü üe üan ün',
+  zh:'a e ai ei ao ou an en ang eng ong i u ua uo uai ui uan un uang',
+  ch:'a e ai ao ou an en ang eng ong i u uai uo ui uan un uang',
+  sh:'a e ai ei ao ou an en ang eng i u ua uo uai ui uan un uang',
+  r:'e ao ou an en ang eng ong i u uo ui uan un',
+  z:'a e ai ei ao ou an en ang eng ong i u uo ui uan un',
+  c:'a e ai ao ou an en ang eng ong i u uo ui uan un',
+  s:'a e ai ao ou an en ang eng ong i u uo ui uan un',
+  '0':'a o e ai ei ao ou an en ang eng er i ia ie iao iu ian in iang ing iong u ua uo uai ui uan un uang ueng ü üe üan ün'
+};
+const G_INI = [
+  { id:'lip',   name:'唇音',   list:['b','p','m','f'] },
+  { id:'tip',   name:'舌尖音', list:['d','t','n','l'] },
+  { id:'back',  name:'舌根音', list:['g','k','h'] },
+  { id:'front', name:'舌面音', list:['j','q','x'] },
+  { id:'retro', name:'翹舌音', list:['zh','ch','sh','r'] },
+  { id:'flat',  name:'平舌音', list:['z','c','s'] },
+  { id:'zero',  name:'沒有聲母', list:['0'], sub:'y w' }
+];
+const G_FIN = [
+  { id:'single', name:'單韻母', list:['a','o','e','i','u','ü','er'] },
+  { id:'comp',   name:'複韻母', list:['ai','ei','ao','ou','ia','ie','iao','iu','ua','uo','uai','ui','üe'] },
+  { id:'front',  name:'前鼻音', list:['an','en','in','un','ün','ian','uan','üan'] },
+  { id:'back',   name:'後鼻音', list:['ang','eng','ing','ong','iang','uang','iong','ueng'] }
+];
+const TN = ['一聲','二聲','三聲','四聲'];
+const TONE_PATHS = ['M4 6 L20 6', 'M4 16 L20 6', 'M4 10 L10 20 L20 7', 'M4 5 L20 20'];
+const TM = { a:'āáǎà', e:'ēéěè', i:'īíǐì', o:'ōóǒò', u:'ūúǔù', 'ü':'ǖǘǚǜ' };
+
+function spell(ini, fin) {
+  if (ini === '0') {
+    const m = { i:'yi', in:'yin', ing:'ying', u:'wu', 'ü':'yu', iu:'you', ui:'wei', un:'wen' };
+    if (m[fin]) return m[fin];
+    if (fin[0] === 'i') return 'y' + fin.slice(1);
+    if (fin[0] === 'u') return 'w' + fin.slice(1);
+    if (fin[0] === 'ü') return 'yu' + fin.slice(1);
+    return fin;
+  }
+  if ('jqx'.includes(ini) && fin[0] === 'ü') return ini + 'u' + fin.slice(1);
+  return ini + fin;
+}
+function addTone(s, t) {
+  let k = -1;
+  if (s.includes('a')) k = s.indexOf('a');
+  else if (s.includes('e')) k = s.indexOf('e');
+  else if (s.includes('ou')) k = s.indexOf('o');
+  else { for (let i = s.length - 1; i >= 0; i--) if ('iouü'.includes(s[i])) { k = i; break; } }
+  return s.slice(0, k) + TM[s[k]][t - 1] + s.slice(k + 1);
+}
+function noteFor(ini, fin, py) {
+  if (ini === '0' && py !== fin) return `沒有聲母時，韻母 ${fin} 要寫成 ${py}。y、w 是拼寫規則，不是聲母。`;
+  if (ini === '0') return '這個音節沒有聲母，直接念韻母。';
+  if ('jqx'.includes(ini) && fin[0] === 'ü') return 'j、q、x 後面的 ü 要省略兩點，寫成 u，念法仍是 ü。';
+  if (['zh','ch','sh','r','z','c','s'].includes(ini) && fin === 'i') return `${ini} 後面的 i 念法特別，和 yi 的 i 不一樣。`;
+  if (fin === 'iu') return 'iu 其實是 iou，中間的 o 被省略了，聲調標在 u 上。';
+  if (fin === 'ui') return 'ui 其實是 uei，中間的 e 被省略了，聲調標在 i 上。';
+  if (fin === 'un') return 'un 其實是 uen，中間的 e 被省略了。';
+  return '';
+}
+
+const $ = id => document.getElementById(id);
+const wins = [$('w1'), $('w2'), $('w3')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state = {
+  selIni: new Set(G_INI.filter(g => g.id !== 'zero').map(g => g.id)),
+  selFin: new Set(G_FIN.map(g => g.id)),
+  selTone: new Set([1, 2, 3, 4]),
+  hide: false, phase: 'idle', pool: [], target: null, last: null, history: []
+};
+
+function buildPool() {
+  const inis = new Set(G_INI.filter(g => state.selIni.has(g.id)).flatMap(g => g.list));
+  const fins = new Set(G_FIN.filter(g => state.selFin.has(g.id)).flatMap(g => g.list));
+  const pool = [];
+  for (const [ini, str] of Object.entries(TABLE)) {
+    if (!inis.has(ini)) continue;
+    for (const fin of str.split(' ')) if (fins.has(fin)) pool.push({ ini, fin, py: spell(ini, fin) });
+  }
+  state.pool = pool;
+}
+const tones = () => [...state.selTone];
+const ready = () => state.pool.length > 0 && state.selTone.size > 0;
+
+function renderSettings() {
+  $('setIni').innerHTML = G_INI.map(g =>
+    `<button class="tg" type="button" data-kind="ini" data-id="${g.id}" aria-pressed="${state.selIni.has(g.id)}">${g.name}<small>${g.sub || g.list.join(' ')}</small></button>`).join('');
+  $('setFin').innerHTML = G_FIN.map(g =>
+    `<button class="tg" type="button" data-kind="fin" data-id="${g.id}" aria-pressed="${state.selFin.has(g.id)}">${g.name}</button>`).join('');
+  $('setTone').innerHTML = TN.map((n, i) =>
+    `<button class="tg" type="button" data-kind="tone" data-id="${i + 1}" aria-pressed="${state.selTone.has(i + 1)}">${n}</button>`).join('');
+  const cnt = $('cnt');
+  if (ready()) { cnt.textContent = `目前範圍：${state.pool.length} 個音節，搭配 ${state.selTone.size} 種聲調。`; cnt.classList.remove('warn'); }
+  else { cnt.textContent = '這個範圍沒有可用的組合，請多選一些聲母、韻母或聲調。'; cnt.classList.add('warn'); }
+  refreshGo();
+}
+
+function refreshGo() {
+  const go = $('go');
+  const labels = { idle:'拉！', spinning:'轉動中…', await:'揭曉拼音', done:'再拉一次' };
+  go.textContent = labels[state.phase];
+  go.disabled = state.phase === 'spinning' || (state.phase !== 'await' && !ready());
+}
+
+function fit(win) {
+  const s = win.firstElementChild;
+  s.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(s).fontSize);
+  const max = win.clientWidth - 10;
+  while (s.scrollWidth > max && fs > 14) { fs -= 2; s.style.fontSize = fs + 'px'; }
+}
+function setSym(win, text) { win.firstElementChild.textContent = text; fit(win); }
+function setTone(t) {
+  $('toneQ').hidden = t != null;
+  $('toneBox').hidden = t == null;
+  if (t != null) { $('tonePath').setAttribute('d', TONE_PATHS[t - 1]); $('toneName').textContent = TN[t - 1]; }
+}
+function land(win) {
+  if (reduce) return;
+  win.classList.remove('land'); void win.offsetWidth; win.classList.add('land');
+}
+const rand = a => a[Math.floor(Math.random() * a.length)];
+const iniLabel = i => i === '0' ? '無' : i;
+
+function pull() {
+  if (!ready() || state.phase === 'spinning') return;
+  const ts = tones();
+  let t, tone, key;
+  do {
+    t = rand(state.pool); tone = rand(ts); key = t.py + tone;
+  } while (state.pool.length * ts.length > 1 && key === state.last);
+  state.target = { ...t, tone, key };
+  state.phase = 'spinning';
+  $('note').textContent = '';
+  $('live').textContent = '';
+  $('py').textContent = '？';
+  refreshGo();
+  $('machine').classList.add('spinning');
+  const lv = $('lever');
+  lv.classList.remove('pulled'); void lv.offsetWidth; lv.classList.add('pulled');
+
+  const sets = [
+    [...new Set(state.pool.map(p => iniLabel(p.ini)))],
+    [...new Set(state.pool.map(p => p.fin))]
+  ];
+  const finals = [iniLabel(t.ini), t.fin, tone];
+  const stops = reduce ? [150, 300, 450] : [900, 1500, 2100];
+  wins.forEach((w, i) => {
+    w.classList.add('spinning');
+    const timer = setInterval(() => {
+      if (i < 2) setSym(w, rand(sets[i])); else setTone(rand(ts));
+    }, 70);
+    setTimeout(() => {
+      clearInterval(timer);
+      w.classList.remove('spinning');
+      if (i < 2) setSym(w, finals[i]); else setTone(finals[2]);
+      land(w);
+      if (i === 2) spinEnded();
+    }, stops[i]);
+  });
+}
+
+function spinEnded() {
+  $('machine').classList.remove('spinning');
+  const t = state.target;
+  $('live').textContent = `聲母 ${iniLabel(t.ini)}，韻母 ${t.fin}，${TN[t.tone - 1]}`;
+  if (state.hide) { state.phase = 'await'; refreshGo(); }
+  else finish();
+}
+function finish() {
+  const t = state.target;
+  const py = addTone(spell(t.ini, t.fin), t.tone);
+  $('py').textContent = py;
+  state.phase = 'done'; state.last = t.key;
+  state.history.unshift(py);
+  state.history = state.history.slice(0, 12);
+  $('note').textContent = noteFor(t.ini, t.fin, t.py);
+  renderHist();
+  refreshGo();
+}
+function renderHist() {
+  $('hist').innerHTML = state.history.length
+    ? '<span class="t">剛剛抽到</span>' + state.history.map(p => `<b>${p}</b>`).join('')
+    : '';
+}
+
+function act() {
+  if (state.phase === 'spinning') return;
+  if (state.phase === 'await') finish(); else pull();
+}
+$('go').addEventListener('click', act);
+$('lever').addEventListener('click', act);
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' && e.key !== 'Enter') return;
+  if (e.target.closest('button, summary, input, a')) return;
+  e.preventDefault(); act();
+});
+
+document.querySelector('.set').addEventListener('click', e => {
+  const b = e.target.closest('.tg');
+  if (!b) return;
+  const k = b.dataset.kind;
+  const set = k === 'ini' ? state.selIni : k === 'fin' ? state.selFin : state.selTone;
+  const id = k === 'tone' ? +b.dataset.id : b.dataset.id;
+  set.has(id) ? set.delete(id) : set.add(id);
+  buildPool(); renderSettings();
+});
+$('hide').addEventListener('change', e => { state.hide = e.target.checked; });
+
+buildPool(); renderSettings();
+</script>
+</body>
+</html>

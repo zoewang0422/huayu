@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>不・一 變調練習</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#17302b;--mute:#5d746e;--line:#cfdcd7;--accent:#0f766e;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--mark:#fde68a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--card:#182925;--ink:#e6f2ee;--mute:#9bb5ad;--line:#2c433d;--accent:#5eead4;--ok:#86efac;--okbg:#14351f;--bad:#fca5a5;--badbg:#3b1717;--mark:#6b5a12}}
+:root[data-theme="dark"]{--bg:#0f1c19;--card:#182925;--ink:#e6f2ee;--mute:#9bb5ad;--line:#2c433d;--accent:#5eead4;--ok:#86efac;--okbg:#14351f;--bad:#fca5a5;--badbg:#3b1717;--mark:#6b5a12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.big{font-size:3.4rem;text-align:center;font-weight:700;line-height:1.2;margin:8px 0 4px}
+.hint{text-align:center;color:var(--mute);margin:0 0 14px}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opts button{min-width:90px;padding:12px 18px;font:inherit;font-size:1.4rem;font-weight:700;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--accent)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}
+.opts button.no{background:var(--badbg);border-color:var(--bad)}
+.fb{min-height:5.2em;margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--bg)}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:var(--mute)}
+.btn{padding:10px 18px;font:inherit;font-weight:700;border:0;border-radius:10px;background:var(--accent);color:var(--bg);cursor:pointer}
+.btn.alt{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.call{text-align:center;font-size:2.4rem;font-weight:700;color:var(--accent);margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.cell{aspect-ratio:1;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:1.25rem;font-weight:700;cursor:pointer;padding:2px}
+.cell.on{background:var(--mark);border-color:var(--mark)}
+.cell.line{outline:3px solid var(--ok)}
+.cell.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.rules{margin-top:18px;font-size:.95rem;color:var(--mute)}
+.rules b{color:var(--ink)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cell.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>不・一 變調練習</h1>
+<p class="sub">看詞語，選出「不」或「一」實際的讀音。</p>
+<div class="tabs">
+<button id="t1" aria-pressed="true">選讀音</button>
+<button id="t2" aria-pressed="false">變調賓果</button>
+</div>
+<section id="p1" class="panel"></section>
+<section id="p2" class="panel" hidden></section>
+<div class="rules">
+<b>變調規則</b><br>
+不：後面是四聲 → <b>bú</b>；其他聲調 → <b>bù</b><br>
+一：後面是四聲 → <b>yí</b>；後面是一、二、三聲 → <b>yì</b>；單念、數字、序數、日期 → <b>yī</b>
+</div>
+</main>
+<script>
+const B=[
+["不去","bú qù","bú"],["不是","bú shì","bú"],["不要","bú yào","bú"],["不對","bú duì","bú"],["不貴","bú guì","bú"],["不錯","bú cuò","bú"],["不看","bú kàn","bú"],
+["不好","bù hǎo","bù"],["不吃","bù chī","bù"],["不來","bù lái","bù"],["不多","bù duō","bù"],["不行","bù xíng","bù"],["不忙","bù máng","bù"],
+["一個","yí gè","yí"],["一樣","yí yàng","yí"],["一定","yí dìng","yí"],["一半","yí bàn","yí"],["一次","yí cì","yí"],
+["一天","yì tiān","yì"],["一年","yì nián","yì"],["一起","yì qǐ","yì"],["一杯","yì bēi","yì"],["一點","yì diǎn","yì"],["一直","yì zhí","yì"],
+["第一","dì yī","yī"],["十一","shí yī","yī"],["一月","yī yuè","yī"]];
+const R={"bú":"「不」後面是四聲，變成二聲 bú。","bù":"「不」後面不是四聲，維持四聲 bù。","yí":"「一」後面是四聲，變成二聲 yí。","yì":"「一」後面是一、二、三聲，變成四聲 yì。","yī":"單念、數字、序數、日期裡的「一」，讀本調一聲 yī。"};
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+let q,qi,sc,done;
+function newQ(){q=sh(B).slice(0,10);qi=0;sc=0;showQ()}
+function showQ(){
+ const p=$("p1");
+ if(qi>=q.length){p.innerHTML=`<div class="big">${sc} / ${q.length}</div><p class="hint">${sc>=9?"很穩！":sc>=6?"不錯，再練一輪會更熟。":"多看看規則，再試一次。"}</p><div class="opts"><button class="btn" id="again">再玩一輪</button></div>`;
+  $("again").onclick=newQ;return}
+ const w=q[qi],opts=w[2].startsWith("b")?["bù","bú"]:["yī","yí","yì"];
+ p.innerHTML=`<div class="row"><span>第 ${qi+1} / ${q.length} 題</span><span>答對 ${sc}</span></div><div class="big">${w[0]}</div><p class="hint">這個詞裡的讀音是？</p><div class="opts">${opts.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div>`;
+ done=false;
+ p.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+  if(done)return;done=true;const ok=b.dataset.o===w[2];if(ok)sc++;
+  p.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.o===w[2])x.classList.add("ok")});
+  if(!ok)b.classList.add("no");
+  const f=$("fb");f.className="fb "+(ok?"ok":"no");
+  f.innerHTML=`${ok?"答對了！":"再想想。"} <b>${w[0]}</b> 讀作 <b>${w[1]}</b><br>${R[w[2]]}<br><button class="btn" id="nx" style="margin-top:8px">下一題</button>`;
+  $("nx").onclick=()=>{qi++;showQ()};$("nx").focus();
+ });
+}
+let cells,calls,ci,marked,won;
+function newBingo(){
+ const bu=sh(B.filter(x=>x[0][0]=="不")).slice(0,5),yi=sh(B.filter(x=>x[0][0]!="不")).slice(0,11);
+ cells=sh([...bu,...yi]);calls=sh(cells);ci=0;marked=new Set();won=false;drawB("");
+}
+const LN=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
+function drawB(msg,bad,lineSet){
+ const p=$("p2"),c=calls[ci];
+ p.innerHTML=`<div class="row"><span>${won?"賓果！":"點出符合這個讀音的詞"}</span><span>已標 ${marked.size} / 16</span></div>
+ <div class="call">${won||!c?"🎉":c[1]}</div>
+ <div class="grid">${cells.map((w,i)=>`<button class="cell${marked.has(i)?" on":""}${lineSet&&lineSet.has(i)?" line":""}" data-i="${i}">${w[0]}</button>`).join("")}</div>
+ <div class="fb ${bad?"no":msg?"ok":""}" id="fb2" aria-live="polite">${msg||"看上面的拼音，找到對應的詞。"}</div>
+ <div class="opts" style="margin-top:12px"><button class="btn alt" id="nb">換一張</button></div>`;
+ $("nb").onclick=newBingo;
+ p.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{
+  if(won)return;const i=+b.dataset.i,w=cells[i];
+  if(marked.has(i))return;
+  if(w===c){marked.add(i);ci++;
+   const L=LN.find(l=>l.every(k=>marked.has(k)));
+   if(L){won=true;drawB("連成一線了！可以按「換一張」再玩。",false,new Set(L))}
+   else if(ci>=calls.length){won=true;drawB("全部答完了！")}
+   else drawB(`對！${w[0]} 讀作 ${w[1]}。${R[w[2]]}`);
+  }else{b.classList.add("shake");const f=$("fb2");f.className="fb no";f.innerHTML=`${w[0]} 讀作 <b>${w[1]}</b>，不是 <b>${c[1]}</b>。${R[w[2]]}`}
+ });
+}
+function tab(n){
+ $("p1").hidden=n!=1;$("p2").hidden=n!=2;
+ $("t1").setAttribute("aria-pressed",n==1);$("t2").setAttribute("aria-pressed",n==2);
+ if(n==2&&!cells)newBingo();
+}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+newQ();
+</script>
+</body>
+</html>

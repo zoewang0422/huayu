@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生詞：漂亮與好看</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/deck.css">
+<style>
+:root{--ink:#3E4A6B;--muted:#6B7491;--bg:#FAF8F4;--card:#F1EEE7;--accent:#C9795B;--ph:#DCE1EE}
+section{background:var(--bg);padding:96px 128px;font-family:'Noto Sans TC',sans-serif;color:var(--ink);display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:24px;border-left:10px solid var(--ink);padding-left:28px}
+.head h2{font-size:64px;font-weight:700;margin:0}
+.head p{font-size:36px;color:var(--muted);margin:0}
+.row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;margin-top:56px}
+.col{display:flex;flex-direction:column;align-items:center;width:700px}
+.pic{width:700px;height:420px;background:var(--ph);border-radius:32px;display:flex;align-items:center;justify-content:center}
+.pic p{font-size:32px;color:var(--muted);margin:0}
+.word{width:700px;background:var(--card);border-radius:28px;margin-top:28px;padding:28px 0;display:flex;flex-direction:column;align-items:center}
+.word h1{font-size:120px;font-weight:700;margin:0;line-height:1.1}
+.word .py{font-size:40px;margin:8px 0 0}
+.word .en{font-size:34px;color:var(--muted);margin:4px 0 0}
+.vs{width:120px;height:120px;border-radius:60px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.vs p{font-size:48px;font-weight:700;color:#FFFFFF;margin:0}
+</style>
+</head>
+<body>
+<main id="deck">
+<section id="vocab" data-part="生詞對比：漂亮 vs 好看">
+<div class="head"><h2>生詞</h2><p>vocabulary</p></div>
+<div class="row">
+<div class="col"><div class="pic"><p>圖片 A（貼上灰姑娘白色禮服）</p></div><div class="word"><h1>漂亮</h1><p class="py">piàoliang</p><p class="en">pretty</p></div></div>
+<div class="vs"><p>VS</p></div>
+<div class="col"><div class="pic"><p>圖片 B（貼上粉紅禮服）</p></div><div class="word"><h1>好看</h1><p class="py">hǎokàn</p><p class="en">good-looking</p></div></div>
+</div>
+</section>
+</main>
+<nav id="ctl" aria-label="投影片控制">
+<a href="../../">目次</a>
+<select id="part" aria-label="跳到段落"></select>
+<span id="count"></span>
+<button id="prev" type="button">上一張</button>
+<button id="next" type="button">下一張</button>
+<button id="full" type="button">全螢幕</button>
+</nav>
+<script src="../../shared/deck.js"></script>
+</body>
+</html>
