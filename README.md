@@ -15,6 +15,8 @@
 | `tools/` | 華語教學筆記本、華語教案模板、抹茶翻頁時鐘、小盆栽 |
 | `shared/` | 投影片播放器 |
 
+「小白板」有自己的 repo：[whiteboard](https://github.com/zoewang0422/whiteboard)。這裡的首頁只放連結，要修改請到那邊改。
+
 首頁目次是 `index.html`。每個作品都是獨立的網頁，改了檔案推上 `main`，網站過一會兒就會更新。
 
 ## 新增一個作品
